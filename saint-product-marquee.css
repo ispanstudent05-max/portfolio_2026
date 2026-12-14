@@ -1,0 +1,57 @@
+.mini-product-marquee {
+  position: absolute;
+  inset: 0 10.42% 0 45.3%;
+  overflow: hidden;
+  background: #171717 url('./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/商品輪播背景.svg') center / 100% 100% no-repeat;
+}
+.mini-product-row {
+  position: absolute;
+  inset: 19.6% 0 auto;
+  overflow: hidden;
+}
+.mini-product-row + .mini-product-row { top: 52.4%; }
+.mini-product-track {
+  display: flex;
+  width: max-content;
+}
+.mini-product-group {
+  display: flex;
+  gap: 1.5625cqw;
+  padding-right: 1.5625cqw;
+}
+.mini-product-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 49% 1fr;
+  align-items: center;
+  width: 15.57cqw;
+  height: 10.94cqw;
+  overflow: hidden;
+  border: max(1px, .08cqw) solid #777;
+  border-radius: 1.3cqw;
+  color: #989898;
+  font-size: .73cqw;
+  line-height: 1.43;
+  text-align: center;
+}
+.mini-product-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.mini-product-card small {
+  display: block;
+  margin-top: .4cqw;
+  font-size: .625cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-product-track { animation: mini-brand-scroll 32s linear -1.47s infinite; }
+  .mini-product-row + .mini-product-row .mini-product-track {
+    animation-direction: reverse;
+    animation-delay: -29.07s;
+  }
+}
+@keyframes mini-brand-scroll {
+  to { transform: translateX(-50%); }
+}

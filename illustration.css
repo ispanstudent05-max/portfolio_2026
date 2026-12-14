@@ -1,0 +1,243 @@
+.illustration-project .yf-intro {
+  grid-template-columns: minmax(0, 592px) max-content;
+}
+
+.illustration-group {
+  margin-top: var(--section-end-gap);
+  padding-top: var(--section-end-gap);
+  border-top: 1px solid var(--light-gray);
+}
+
+.illustration-row,
+.illustration-group > .yf-stage + .yf-stage {
+  margin-top: var(--graphic-gallery-gap);
+}
+
+.illustration-project .illustration-light {
+  opacity: .2;
+  object-position: bottom;
+}
+
+.illustration-card-shadow {
+  box-shadow: 6.134px 6.134px 5.929px -2.045px rgb(0 0 0 / 65%);
+}
+
+.illustration-crop {
+  position: absolute;
+  inset: var(--y) auto auto var(--x);
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+}
+
+.illustration-crop img {
+  object-fit: fill;
+}
+
+@media (max-width: 680px) {
+  .illustration-project .yf-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .illustration-group {
+    margin-top: 30px;
+    padding-top: 30px;
+  }
+}
+
+@font-face {
+  font-family: "Chiron GoRound TC";
+  src: url("./fonts/chiron-goround-tc-snake-title.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.illustration-snake {
+  --snake-cycle-duration: 7.35s;
+  container-type: inline-size;
+}
+
+.illustration-snake-character {
+  --sway: 1;
+}
+
+.illustration-snake-character + .illustration-snake-character {
+  --sway: -1;
+}
+
+.illustration-snake-title {
+  position: absolute;
+  top: 14.37%;
+  left: 13.48%;
+  margin: 0;
+  color: #fff;
+  font: 700 14.815cqw / 1.075 "Chiron GoRound TC", sans-serif;
+  letter-spacing: .31em;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .illustration-snake.is-scroll-reveal-ready .illustration-snake-character {
+    transform: translateY(24.445cqw);
+  }
+
+  .illustration-snake.is-scroll-reveal-ready :is(.illustration-snake-title, .illustration-snake-coin) {
+    opacity: 0;
+  }
+
+  .illustration-snake.is-scroll-revealing .illustration-snake-character {
+    animation: illustration-snake-rise var(--snake-cycle-duration) cubic-bezier(.22, .72, .3, 1) infinite;
+  }
+
+  .illustration-snake.is-scroll-revealing .illustration-snake-title {
+    animation: illustration-snake-title-in var(--snake-cycle-duration) ease infinite;
+  }
+
+  .illustration-snake.is-scroll-revealing .illustration-snake-coin {
+    opacity: 1;
+    animation: illustration-snake-coin-fall var(--snake-cycle-duration) infinite;
+    animation-timing-function: linear(0 0% var(--fall-start), 1 var(--fall-end) 100%);
+  }
+}
+
+@keyframes illustration-snake-rise {
+  0% { transform: translateY(24.445cqw); }
+  5.57143% { transform: translate(calc(var(--sway) * 1.4cqw), 17.5cqw) rotate(calc(var(--sway) * 2deg)); }
+  11.00000% { transform: translate(calc(var(--sway) * -1.1cqw), 9.5cqw) rotate(calc(var(--sway) * -1.5deg)); }
+  16.42857% { transform: translate(calc(var(--sway) * .55cqw), 3cqw) rotate(calc(var(--sway) * .7deg)); }
+  22.44898%, 100% { transform: translateY(0); }
+}
+
+@keyframes illustration-snake-title-in {
+  0%, 22.44898% { opacity: 0; }
+  31.97279%, 100% { opacity: 1; }
+}
+
+@keyframes illustration-snake-coin-fall {
+  from { top: calc(-1 * var(--h)); }
+  to { top: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .illustration-horses {
+    --horse-cycle-duration: 8s;
+  }
+
+  .illustration-horses.is-scroll-reveal-ready .illustration-horses-horse {
+    --horse-entry-offset: 155%;
+    translate: var(--horse-entry-offset) 0;
+  }
+
+  .illustration-horses.is-scroll-reveal-ready .illustration-horses-horse + .illustration-horses-horse {
+    --horse-entry-offset: -155%;
+  }
+
+  .illustration-horses.is-scroll-reveal-ready .illustration-horses-title {
+    opacity: 0;
+  }
+
+  .illustration-horses.is-scroll-revealing .illustration-horses-horse {
+    animation: illustration-horses-slide var(--horse-cycle-duration) cubic-bezier(.42, 0, .58, 1) infinite;
+  }
+
+  .illustration-horses.is-scroll-revealing .illustration-horses-title {
+    animation: illustration-horses-title-in var(--horse-cycle-duration) ease infinite;
+  }
+}
+
+@keyframes illustration-horses-slide {
+  0% { translate: var(--horse-entry-offset) 0; }
+  37.5%, 100% { translate: 0 0; }
+}
+
+@keyframes illustration-horses-title-in {
+  0%, 43.75% { opacity: 0; }
+  62.5%, 100% { opacity: 1; }
+}
+
+.illustration-sky {
+  container-type: inline-size;
+}
+
+.illustration-sky img.illustration-sky-cloud {
+  object-fit: contain;
+}
+
+.illustration-sky-aircraft {
+  position: absolute;
+  left: -8%;
+  top: -10%;
+  width: 36%;
+  aspect-ratio: 2638 / 1530;
+}
+
+.illustration-sky-aircraft--ascending {
+  --flight-start: -42cqw 54cqw;
+  --flight-end: 98cqw -26cqw;
+  --flight-phase: 12s;
+  rotate: -60deg;
+  scale: .78;
+}
+
+.illustration-sky-aircraft--returning {
+  --flight-start: 125cqw 68cqw;
+  --flight-end: -45cqw -30cqw;
+  --flight-phase: 27s;
+  rotate: 180deg;
+  scale: .68;
+}
+
+.illustration-sky-aircraft img {
+  left: 50%;
+  top: 50%;
+  width: 58%;
+  height: 172.42%;
+  translate: -50% -50%;
+  rotate: 90deg;
+  object-fit: contain;
+}
+
+.illustration-sky-plane {
+  clip-path: inset(0 0 85.5% 0);
+}
+
+.illustration-sky-trail {
+  clip-path: inset(14.5% 0 0 0);
+  mask-image: linear-gradient(to bottom, #000 18%, rgb(0 0 0 / 45%) 42%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .illustration-sky-cloud {
+    animation: illustration-cloud-drift var(--drift-time) ease-in-out var(--drift-phase) infinite alternate;
+  }
+
+  .illustration-sky-aircraft {
+    animation: illustration-plane-flight 45s linear var(--flight-phase, -3s) infinite backwards;
+  }
+
+  .illustration-sky-trail {
+    animation: illustration-trail-fade 45s linear var(--flight-phase, -3s) infinite;
+  }
+}
+
+@keyframes illustration-cloud-drift {
+  from { translate: -3cqw 0; }
+  to { translate: 5cqw 0; }
+}
+
+@keyframes illustration-plane-flight {
+  0% { translate: var(--flight-start, -36cqw -20cqw); }
+  33.333%, 100% { translate: var(--flight-end, 115cqw 66cqw); }
+}
+
+@keyframes illustration-trail-fade {
+  0%, 20.667% { opacity: 1; }
+  27.667%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illustration-sky-aircraft--ascending,
+  .illustration-sky-aircraft--returning {
+    display: none;
+  }
+}

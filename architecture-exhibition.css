@@ -1,0 +1,77 @@
+.architecture-project header {
+  padding-block: 48px clamp(24px, 9.45vw, 136px);
+}
+
+.architecture-hero img {
+  position: absolute;
+  top: -16.37%;
+  left: -3.13%;
+  width: 106.29%;
+  max-width: none;
+  height: 132.83%;
+}
+
+.architecture-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 564fr) repeat(2, minmax(0, 368fr));
+  grid-template-areas:
+    "stand detail sketch"
+    "stand cards cards";
+  gap: var(--graphic-gallery-gap);
+}
+
+.architecture-gallery figure { --ratio: 368 / 350; }
+
+.architecture-gallery .architecture-stand {
+  grid-area: stand;
+  aspect-ratio: auto;
+  --image-width: 209.75%;
+  --image-left: -54.96%;
+  --image-top: -1.32%;
+}
+
+.architecture-detail {
+  grid-area: detail;
+  --image-width: 100.54%;
+  --image-left: 0;
+  --image-top: -103.71%;
+}
+
+.architecture-sketch {
+  grid-area: sketch;
+  background: #4d4d4f;
+  --image-width: 139.67%;
+  --image-left: -19.84%;
+  --image-top: 10.29%;
+}
+
+.architecture-gallery .architecture-cards {
+  grid-area: cards;
+  --ratio: 761 / 451;
+  --image-width: 122.21%;
+  --image-left: -6.31%;
+  --image-top: -18.63%;
+}
+
+.architecture-banner {
+  display: grid;
+  place-items: center;
+  background: #4d4d4f;
+}
+
+.architecture-banner img {
+  width: 78.67%;
+  height: auto;
+  box-shadow: 16px 16px 12.4px -6px rgb(0 0 0 / 25%);
+}
+
+@media (max-width: 680px) {
+  .architecture-project header { padding-block: 0 24px; }
+
+  .architecture-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stand" "detail" "sketch" "cards";
+  }
+
+  .architecture-gallery .architecture-stand { aspect-ratio: 564 / 831; }
+}

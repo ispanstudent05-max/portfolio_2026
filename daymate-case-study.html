@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hant" class="bubu-project-page daymate-project daymate-study">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daymate 生活待辦與行程提醒的專案研究。">
+  <title>Daymate — 專案研究 | PORTFOLIO 2026</title>
+  <link rel="stylesheet" href="./project-page-spec.css">
+  <link rel="stylesheet" href="./bubu.css">
+  <link rel="stylesheet" href="./bubu-case-study.css">
+  <link rel="stylesheet" href="./daymate.css">
+  <link rel="stylesheet" href="./daymate-case-study.css">
+  <script src="./scroll-reveal.js" defer></script>
+  <script src="./daymate-logo.js" defer></script>
+  <script src="./project-video-dialog.js" defer></script>
+  <script src="./study-findings.js" defer></script>
+  <script src="./bubu-footer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <div class="bubu-project-content">
+    <header class="page-nav wrap"><nav aria-label="作品導覽"><a href="./index.html">首頁</a></nav></header>
+    <main class="wrap" id="main">
+      <header class="study-intro">
+        <div class="identity">
+          <span class="daymate-project-logo" aria-hidden="true">
+            <img class="daymate-project-logo-mark" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/logo-mark.svg" alt="">
+            <img class="daymate-project-logo-bell" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/bell.svg" alt="">
+          </span>
+          <h1>Daymate</h1>
+        </div>
+        <div class="intro-meta">
+          <dl>
+            <div><dt>類型</dt><dd>APP設計</dd></div>
+            <div><dt>年份</dt><dd>2026</dd></div>
+            <div><dt>連結</dt><dd><a href="https://appwebsite-ten.vercel.app">https://appwebsite-ten.vercel.app</a></dd></div>
+          </dl>
+          <a class="case-link" href="./daymate.html"><span>專案展示</span><i class="case-link-arrow" aria-hidden="true"></i></a>
+        </div>
+      </header>
+      <img class="study-cover" data-scroll-reveal src="./imgs2/1-專案設計/2-Daymate/0-主視覺/Daymate主視覺-2-1370x703.png" alt="Daymate 手機與產品介紹網站主視覺" width="4110" height="2109">
+      <section class="study-section study-background" aria-labelledby="background-title">
+        <h2 id="background-title">專案背景</h2>
+        <p>日常生活中，使用者經常透過待辦清單、行事曆及地圖工具安排工作與生活。然而，即使已經記錄任務，執行前仍需要重新確認時間、搜尋地點、查看路況，並自行判斷何時出發。</p>
+        <p>對於領包裹、順路購物等零碎任務，也容易因缺少明確時間或適當提醒而被遺忘。</p>
+        <p>因此，Daymate 希望整合任務、時間、地點與導航，減少從記錄到執行之間的操作斷點，協助使用者將待辦真正完成。</p>
+        <p>如何讓使用者不只記得有任務，也能在真正需要執行時，獲得適當的下一步資訊？</p>
+      </section>
+      <section class="study-section" aria-labelledby="research-title">
+        <div class="study-research-grid">
+          <div class="study-methods">
+            <div><span>競品分析</span><strong>3<small> 款</small></strong></div>
+            <div><span>深度訪談</span><strong>6<small> 位</small></strong></div>
+          </div>
+          <div>
+            <h2 id="research-title">研究與發現</h2>
+            <p>透過使用者訪談、競品分析與問題整理，了解使用者的任務記錄習慣、提醒需求，以及執行外出任務時遇到的困難。</p>
+            <p>研究發現，使用者即使已有記錄習慣，仍可能忘記執行任務；同時，頻繁通知也可能造成干擾。因此，設計重點不只是增加提醒，而是讓任務在適當情境重新被注意到。</p>
+          </div>
+        </div>
+        <div class="study-cards study-findings">
+          <article class="study-finding"><img src="./imgs2/1-專案設計/2-Daymate/4-痛點與解法/research-task.svg" alt="" width="43" height="43"><div><h3>記錄後仍會遺忘</h3><p>即使已記錄任務，仍可能忘記執行</p></div></article>
+          <article class="study-finding"><img src="./imgs2/1-專案設計/2-Daymate/4-痛點與解法/research-forget.svg" alt="" width="43" height="43"><div><h3>建立繁瑣</h3><p>需逐項設定時間、地點及提醒</p></div></article>
+          <article class="study-finding"><img src="./imgs2/1-專案設計/2-Daymate/4-痛點與解法/research-tools.svg" alt="" width="43" height="43"><div><h3>工具切換頻繁</h3><p>切換工具與重複搜尋地點</p></div></article>
+          <article class="study-finding"><img src="./imgs2/1-專案設計/2-Daymate/4-痛點與解法/research-message.svg" alt="" width="43" height="43"><div><h3>通知過多</h3><p>通知疲勞影響提醒價值</p></div></article>
+        </div>
+      </section>
+      <section class="study-section study-solutions" aria-labelledby="pains-title">
+        <h2 id="pains-title">痛點與解法</h2>
+        <article class="study-solution" data-scroll-reveal>
+          <dl class="study-solution-copy">
+            <div><dt>痛點</dt><dd>記下任務，卻忘記執行</dd></div>
+            <div><dt>解法</dt><dd>結合情境，適時喚起待辦</dd></div>
+          </dl>
+          <div class="study-solution-art"><img src="./imgs2/1-專案設計/2-Daymate/4-痛點與解法/痛點與解法-1.png" alt="準備出發通知" loading="lazy"></div>
+        </article>
+        <article class="study-solution" data-scroll-reveal>
+          <dl class="study-solution-copy">
+            <div><dt>痛點</dt><dd>逐項填寫資訊，增加負擔</dd></div>
+            <div><dt>解法</dt><dd>自然語言辨識，快速建任務</dd></div>
+          </dl>
+          <div class="study-solution-art"><div class="study-solution-crop study-task-crop"><img src="./imgs2/1-專案設計/2-Daymate/2-圓角版/2-建立待辦-圓角畫面版.png" alt="自然語言解析後的任務資訊" loading="lazy"></div></div>
+        </article>
+        <article class="study-solution" data-scroll-reveal>
+          <dl class="study-solution-copy">
+            <div><dt>痛點</dt><dd>任務與導航分離，需反覆切換</dd></div>
+            <div><dt>解法</dt><dd>整合任務與導航，減少工具來回切換</dd></div>
+          </dl>
+          <div class="study-solution-art"><img src="./imgs2/1-專案設計/2-Daymate/4-痛點與解法/痛點與解法-2-1.png" alt="包含導航入口的任務卡片" loading="lazy"><div class="study-solution-crop study-map-crop"><img src="./imgs2/1-專案設計/2-Daymate/1-手機框版/4-導航/3-4 執行任務／導航-6-手機框版.png" alt="導航地圖" loading="lazy"></div></div>
+        </article>
+        <article class="study-solution" data-scroll-reveal>
+          <dl class="study-solution-copy">
+            <div><dt>痛點</dt><dd>頻繁通知，容易造成干擾</dd></div>
+            <div><dt>解法</dt><dd>透過桌面小工具自主查看待辦</dd></div>
+          </dl>
+          <div class="study-solution-art"><img src="./imgs2/1-專案設計/2-Daymate/4-痛點與解法/痛點與解法-3.png" alt="桌面待辦小工具" loading="lazy"></div>
+        </article>
+      </section>
+      <section class="study-section study-website" aria-labelledby="website-title">
+        <div class="study-website-copy">
+          <h2 id="website-title">產品介紹網站設計</h2>
+          <p>不同於單純以功能列表介紹產品，Daymate 產品網站以生活情境作為敘事起點，帶領使用者體驗從行程安排、出發提醒到導航執行的過程。</p>
+          <p>網站同時提供核心功能入口，讓使用者可跳過故事，直接了解產品特色，兼顧情境體驗與快速瀏覽需求。</p>
+        </div>
+        <div class="study-website-video" data-scroll-reveal>
+          <video autoplay loop muted playsinline preload="metadata" aria-label="Daymate 生活情境網站展示" src="./imgs2/1-專案設計/2-Daymate/情境box-new.mp4"></video>
+          <button class="desktop-demo-open" type="button" aria-haspopup="dialog" aria-controls="desktop-video-dialog" data-video-title="生活情境網站展示"><span class="sr-only">放大觀看生活情境網站展示</span></button>
+        </div>
+        <div class="study-website-video" data-scroll-reveal>
+          <video autoplay loop muted playsinline preload="metadata" aria-label="Daymate 核心功能網站展示" src="./imgs2/1-專案設計/2-Daymate/功能展示-new.mp4"></video>
+          <button class="desktop-demo-open" type="button" aria-haspopup="dialog" aria-controls="desktop-video-dialog" data-video-title="核心功能網站展示"><span class="sr-only">放大觀看核心功能網站展示</span></button>
+        </div>
+      </section>
+      <section class="study-section study-reflection" aria-labelledby="reflection-title">
+        <div class="study-reflection-copy">
+          <h2 id="reflection-title">專案反思</h2>
+          <p>Daymate 是我首次進行較完整的 UI/UX 研究與設計專案，過程中發現自己在研究方法與時程規劃上仍有許多需要改善的地方。</p>
+          <p>這次經驗也讓我理解，產品設計不應先從功能發想出發，而是透過使用者訪談釐清真正的問題，再依據研究發現提出解決方案。</p>
+          <p>未來將更重視研究品質與時程控管，讓設計決策有更明確的依據。</p>
+        </div>
+        <div class="case-actions" data-scroll-reveal>
+          <a class="case-link" href="./daymate.html"><span>專案展示</span><i class="case-link-arrow" aria-hidden="true"></i></a>
+          <a class="case-link" href="https://appwebsite-ten.vercel.app" target="_blank" rel="noopener noreferrer"><span>產品介紹網頁</span><i class="case-link-arrow" aria-hidden="true"></i></a>
+        </div>
+      </section>
+      <section class="related-projects" aria-labelledby="related-title">
+        <h2 id="related-title">其他作品</h2>
+        <a class="related-card bubu-preview" data-scroll-reveal href="./bubu.html">
+          <span class="bubu-preview-ball bubu-preview-ball-left" aria-hidden="true"></span>
+          <span class="bubu-preview-ball bubu-preview-ball-right" aria-hidden="true"></span>
+          <img class="bubu-preview-logo" src="./imgs2/1-專案設計/1-補補/logo.svg" alt="" width="43" height="32">
+          <span class="daymate-preview-copy">
+            <span class="daymate-preview-title">補補Bubu</span>
+            <span class="daymate-preview-tagline">居家消耗品補貨管理</span>
+          </span>
+          <img class="daymate-preview-phone" src="./imgs2/1-專案設計/1-補補/0-主視覺/補補主視覺用.png" alt="" width="1245" height="2529">
+          <span class="daymate-preview-overlay" aria-hidden="true">
+            <span>補補Bubu</span>
+            <span>居家消耗品補貨管理</span>
+          </span>
+        </a>
+      </section>
+    </main>
+  </div>
+  <dialog class="reminder-gallery desktop-video-dialog" id="desktop-video-dialog" aria-labelledby="desktop-video-title">
+    <header class="desktop-video-header" tabindex="-1" autofocus>
+      <form method="dialog">
+        <button type="submit" aria-label="關閉影片視窗"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </form>
+    </header>
+    <video width="2460" height="1176" muted loop playsinline></video>
+    <h2 id="desktop-video-title">產品介紹網站設計</h2>
+  </dialog>
+  <footer class="page-footer" aria-label="頁尾">
+    <div class="contact-band">
+      <div class="contact-inner">
+        <strong class="contact-brand">03 design</strong>
+        <address>
+          <span>Mei-Fang Zheng</span>
+          <a href="mailto:threee03.design@gmail.com">threee03.design@gmail.com</a>
+        </address>
+        <div class="contact-links">
+          <span>Resume</span>
+          <span>Instagram</span>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 03design</p>
+      </div>
+    </div>
+    <div class="footer-art" aria-hidden="true">
+      <div class="footer-track">
+        <div class="footer-sequence">
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

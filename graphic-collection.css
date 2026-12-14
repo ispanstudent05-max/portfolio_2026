@@ -1,0 +1,177 @@
+.collection-project header {
+  padding-block: 48px clamp(24px, 9.45vw, 136px);
+}
+
+.collection-work .yf-intro {
+  grid-template-columns: minmax(0, 592px) minmax(max-content, 202px);
+  margin-top: 0;
+}
+
+.collection-work .yf-intro h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--heading);
+  font: var(--section-title-weight) var(--section-title-size)/var(--section-title-leading) var(--zev-heading-font);
+  letter-spacing: var(--section-title-tracking);
+}
+
+.collection-work + .collection-work {
+  border-top: 1px solid var(--light-gray);
+  margin-top: var(--section-end-gap);
+  padding-top: var(--section-end-gap);
+}
+
+.collection-row {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: start;
+  gap: var(--graphic-gallery-gap);
+}
+
+.collection-panel {
+  aspect-ratio: var(--ratio);
+  background: var(--surface);
+}
+
+.collection-panel img {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  max-width: none;
+  object-fit: cover;
+}
+
+.collection-panel .collection-paper { box-shadow: 2px 3px 6.7px rgb(0 0 0 / 33%); }
+
+.collection-panel.collection-tablet img {
+  object-fit: fill;
+}
+
+.collection-panel.collection-sketches img {
+  object-fit: contain;
+}
+
+.collection-sketches .draft-sequence-v1,
+.collection-sketches .draft-sequence-v2 {
+  scale: .94;
+}
+
+@media (max-width: 680px) {
+  .collection-project header { padding-block: 0 24px; }
+  .collection-work .yf-intro { grid-template-columns: minmax(0, 1fr); }
+  .collection-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+.collection-mountain-sparks {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the mountain silhouette and replace the stars embedded in the image. */
+  .collection-mountain img {
+    clip-path: polygon(
+      0 68%, 20% 37%, 31% 15%, 44% 11%, 50% 34%,
+      57% 46%, 61% 35%, 70% 40%, 78% 55%, 92% 68%,
+      100% 84%, 100% 100%, 0 100%
+    );
+  }
+
+  .collection-mountain-sparks {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .collection-mountain-sparks span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 2.1%;
+    aspect-ratio: 2 / 3;
+    background: #dbaf39;
+    clip-path: polygon(50% 0, 66% 35%, 100% 50%, 66% 65%, 50% 100%, 34% 65%, 0 50%, 34% 35%);
+    opacity: 0;
+  }
+
+  .collection-mountain-sparks .collection-mountain-dot {
+    width: 0.95%;
+    aspect-ratio: 1;
+    clip-path: circle(50%);
+  }
+
+  .is-scroll-revealing .collection-mountain-sparks span {
+    animation: collection-spark-rise var(--cycle) var(--delay) linear infinite;
+  }
+
+  @keyframes collection-spark-rise {
+    0% { opacity: 0; top: var(--y); }
+    12%, 90% { opacity: 1; }
+    100% { opacity: 0; top: 25%; }
+  }
+}
+
+.collection-object-track {
+  position: absolute;
+  inset: 0;
+}
+
+.collection-object-track > div {
+  position: relative;
+  height: 100%;
+}
+
+.collection-object-track img {
+  --x: 10.5802%;
+  --y: 15.2318%;
+  --w: 78.8396%;
+  --h: 69.7572%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-scroll-revealing .collection-object-track {
+    animation:
+      collection-object-slide 4.8s cubic-bezier(.4, 0, .2, 1) infinite,
+      collection-object-dip .96s ease-in-out infinite;
+  }
+}
+
+@keyframes collection-object-dip {
+  0%, 56%, 100% { translate: 0 0; }
+  70% { translate: 0 2%; }
+}
+
+@keyframes collection-object-slide {
+  0%, 14% { transform: translateY(0); }
+  20%, 34% { transform: translateY(-100%); }
+  40%, 54% { transform: translateY(-200%); }
+  60%, 74% { transform: translateY(-300%); }
+  80%, 94% { transform: translateY(-400%); }
+  100% { transform: translateY(-500%); }
+}
+
+.collection-beitou-map-paper {
+  position: absolute;
+  top: 8.82%;
+  left: 34.15%;
+  width: 31.63%;
+  height: 82.5%;
+  overflow: hidden;
+  box-shadow: 16px 16px 12.1px -6px rgb(0 0 0 / 25%);
+}
+
+.collection-beitou-map .collection-beitou-map-paper img {
+  object-fit: fill;
+}
+
+.collection-final-poster img {
+  object-fit: fill;
+  box-shadow: 16px 16px 12.1px -6px rgb(0 0 0 / 25%);
+}
+
+.collection-beitou-map .collection-beitou-full-map {
+  height: 82.5%;
+}

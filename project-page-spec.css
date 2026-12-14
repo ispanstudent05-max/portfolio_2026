@@ -1,0 +1,182 @@
+/* 共用專案頁規格。四個專案頁直接載入此檔。 */
+:root {
+  /* 色票 */
+  --page-background: #fff;
+  --heading: #252525;
+  --ink: #4f4f4f;
+  --surface: #f3f3f3;
+  --box-surface: #f1f1f1;
+  --off-white: #fafaf7;
+  --light-gray: #d9d9d9;
+  --carousel-dot: #838383;
+  --divider: #dbdbdb;
+  --callout-hover-shadow: 7px 7px 5.7px rgb(0 0 0 / 38%);
+
+  /* 字體與字級 */
+  --body-font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --zev-heading-font: 'ZevHeiTC-N', var(--body-font);
+  --project-title: 700 38px/53px var(--zev-heading-font);
+  --project-title-tracking: 1.2px;
+  --section-title-weight: 600;
+  --section-title-size: 26px;
+  --section-title-leading: 41px;
+  --section-title-small-size: 22px;
+  --section-title-small-leading: 34px;
+  --section-title-tracking: .96px;
+  --card-title-size: 24px;
+  --team-responsibility-size: 17px;
+  --card-title-small-size: 18px;
+  --body-size: 15px;
+  --body-leading: 25px;
+  --body-tracking: .48px;
+  --meta-label-size: 13px;
+  --meta-value-size: 14px;
+  --meta-value-weight: 500;
+  --feature-label-size: 13px;
+  --feature-label-weight: 500;
+  --feature-label-tracking: .42px;
+  --related-title: 500 20px/31px var(--zev-heading-font);
+  --related-title-tracking: .6px;
+
+  /* 版面 */
+  --desktop-content-width: 1280px;
+  --desktop-outer: 80px;
+  --content-width: 1350px;
+  --radius: 20px;
+  --outer: clamp(12px, 3.125vw, 45px);
+  --inset: clamp(16px, 4.86vw, 70px);
+  --section-gap: 32px;
+  --graphic-gallery-gap: 12px;
+  --graphic-meta-leading: 16px;
+  --graphic-meta-row-gap: 4px;
+  --graphic-meta-label-size: 12px;
+  --graphic-meta-value-size: 13px;
+  --section-end-gap: 120px;
+
+  /* 上滑淡入 */
+  --reveal-distance: 28px;
+  --reveal-duration: 550ms;
+  --reveal-easing: ease-out;
+}
+
+@media (width > 900px) {
+  :root {
+    --content-width: var(--desktop-content-width);
+    --outer: var(--desktop-outer);
+  }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --radius: 16px;
+    --mobile-min-inset: var(--inset);
+    --section-title-size: var(--section-title-small-size);
+    --section-title-leading: var(--section-title-small-leading);
+    --card-title-size: var(--card-title-small-size);
+  }
+}
+
+.draft-sequence-v1,
+.draft-sequence-v2 {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-scroll-revealing .draft-sequence-start {
+    animation: draft-sequence-start 4.5s steps(1, end) infinite;
+  }
+
+  @keyframes draft-sequence-start {
+    0% { opacity: 1; }
+    33.3333%, 100% { opacity: 0; }
+  }
+
+  .is-scroll-revealing .draft-sequence-v1 {
+    animation: draft-sequence-v1 4.5s steps(1, end) infinite;
+  }
+
+  .is-scroll-revealing .draft-sequence-v2 {
+    animation: draft-sequence-v2 4.5s steps(1, end) infinite;
+  }
+
+  @keyframes draft-sequence-v1 {
+    0%, 66.6667% { opacity: 0; }
+    33.3333% { opacity: 1; }
+  }
+
+  @keyframes draft-sequence-v2 {
+    0%, 100% { opacity: 0; }
+    66.6667% { opacity: 1; }
+  }
+}
+
+.yf-confetti { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .yf-confetti {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    pointer-events: none;
+    container-type: size;
+  }
+  .yf-confetti span {
+    position: absolute;
+    top: -10px;
+    left: var(--x);
+    width: clamp(3px, 1.5cqw, 7px);
+    aspect-ratio: 1.2;
+    background: var(--confetti-color);
+    animation: yf-confetti-fall var(--duration) var(--delay) linear infinite;
+  }
+  @keyframes yf-confetti-fall {
+    from { transform: translateY(0) rotate(20deg); }
+    50% { transform: translate(var(--drift), 52cqh) rotate(160deg); }
+    to { transform: translateY(calc(100cqh + 12px)) rotate(300deg); }
+  }
+}
+
+.yf-related-caption {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 16px;
+  background: rgba(79, 79, 79, .9);
+  color: #fff;
+  font: 700 14px/22px "Noto Sans TC", sans-serif;
+  letter-spacing: .05em;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+.yf-related-caption strong {
+  font-size: 20px;
+  line-height: 1.1875;
+  letter-spacing: .03em;
+}
+
+.yf-related-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: min(100%, 129px);
+}
+
+a:focus-visible > .yf-related-caption {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  a:hover > .yf-related-caption { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yf-related-caption { transition: none; }
+}

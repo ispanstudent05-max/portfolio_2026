@@ -1,0 +1,32 @@
+.gold-project .yf-intro {
+  grid-template-columns: minmax(0, 592px) minmax(max-content, 202px);
+}
+
+.gold-draft {
+  display: grid;
+  place-items: center;
+  background: var(--heading);
+}
+
+.gold-draft img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 29.78%;
+  height: auto;
+}
+
+.gold-project .yf-detail {
+  --ratio: 430 / 350;
+}
+
+.gold-closeup img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 680px) {
+  .gold-project .yf-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

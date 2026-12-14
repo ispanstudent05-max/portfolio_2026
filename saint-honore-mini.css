@@ -1,0 +1,432 @@
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/noto-serif-sc/mini-title-900.woff2') format('woff2');
+}
+
+.mini-intro { margin-block: 112px 110px; }
+.mini-intro .hero-image { margin-bottom: 0; }
+.mini-logo { flex: none; width: 74px; height: auto; }
+
+.mini-tablet {
+  --reveal-distance: 0px;
+  position: relative;
+  aspect-ratio: 1350 / 703;
+  margin: 0 0 var(--section-gap);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--box-surface);
+}
+.mini-tablet-device {
+  position: absolute;
+  top: 19.77%;
+  left: 13.78%;
+  width: 72.47%;
+  aspect-ratio: 4389 / 3378;
+}
+.mini-tablet-frame { width: 100%; height: auto; }
+.mini-tablet.has-screen-motion .mini-tablet-device::before {
+  content: "";
+  position: absolute;
+  inset: calc(4.53% - 2px) calc(3.49% - 2px) calc(4.53% - 2px) calc(3.14% - 2px);
+  background: #121212;
+  pointer-events: none;
+}
+.mini-tablet-screen {
+  display: none;
+  position: absolute;
+  inset: 4.53% 3.49% 4.53% 3.14%;
+  overflow: hidden;
+  border-radius: 1.7% / 2.2%;
+  background: #111 url('./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/開場背景-平板.svg') center / 100% 100% no-repeat;
+  container-type: size;
+}
+.mini-tablet.has-screen-motion :is(.mini-tablet-screen, .mini-tablet-opening) { display: block; }
+.mini-tablet-page, .mini-tablet-nav { position: absolute; inset: 0 auto auto 0; height: auto; }
+.mini-tablet-page { width: 100%; }
+.mini-tablet-nav { width: 13.26%; height: 100%; object-fit: cover; object-position: top; }
+.mini-tablet-opening {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+.mini-tablet-opening img { position: absolute; left: 51.05%; translate: -50% -50%; height: auto; }
+.mini-opening-logo { top: 33.55%; width: 9.58%; }
+.mini-opening-wordmark { top: 45.48%; width: 30.55%; }
+.mini-tablet.has-screen-motion .mini-tablet-opening img {
+  animation: mini-opening-fade 17.5s ease-out infinite;
+}
+.mini-tablet.has-screen-motion .mini-tablet-page {
+  animation: mini-screen-scroll 17.5s infinite, mini-tablet-page-fade 17.5s ease-in-out infinite;
+}
+.mini-tablet.has-screen-motion .mini-tablet-nav {
+  animation: mini-tablet-page-fade 17.5s ease-in-out infinite;
+}
+.mini-tablet.has-screen-motion:not(.is-screen-playing) :is(.mini-tablet-opening img, .mini-tablet-page, .mini-tablet-nav) {
+  animation-play-state: paused;
+}
+@keyframes mini-tablet-page-fade {
+  0%, 11% { opacity: 0; }
+  16.71%, 100% { opacity: 1; }
+}
+@keyframes mini-opening-fade {
+  0%, 5.71% { opacity: 1; }
+  9.43%, 100% { opacity: 0; }
+}
+@keyframes mini-screen-scroll {
+  0%, 17.5% { translate: 0 0; animation-timing-function: ease-in-out; }
+  29.49%, 34.49% { translate: 0 calc((77.6cqh - 100%) * .23); animation-timing-function: ease-in-out; }
+  48.49%, 53.49% { translate: 0 calc((77.6cqh - 100%) * .51); animation-timing-function: ease-in-out; }
+  68.49%, 74.49% { translate: 0 calc((77.6cqh - 100%) * .79); animation-timing-function: ease-in-out; }
+  89.09%, 100% { translate: 0 calc(77.6cqh - 100%); }
+}
+
+.mini-interface {
+  padding-block: 50px;
+  background: #252525 url('./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/介面展示背景.svg') center top / cover;
+}
+.mini-web-shot {
+  --capture-edge-trim: 14;
+  position: relative;
+  aspect-ratio: 1350 / calc(var(--capture-height) - 2 * var(--capture-edge-trim));
+  container-type: inline-size;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+}
+.mini-web-page {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  translate: 0 calc(-1 * var(--capture-offset) - var(--capture-edge-trim) * 100cqw / 1350);
+}
+.mini-web-headline {
+  position: absolute;
+  inset: 19% auto auto 22.25%;
+  width: 21%;
+  padding: .55cqw .1cqw .65cqw;
+  background: #fff;
+  color: #000;
+  font: 900 1.88cqw/2.6cqw 'Noto Serif SC', 'Songti TC', serif;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.mini-web-headline span { display: block; width: max-content; }
+@media (prefers-reduced-motion: no-preference) {
+  .mini-web-headline span:first-child { animation: mini-type-first 7.5s steps(9, end) infinite; }
+  .mini-web-headline span:last-child { animation: mini-type-second 7.5s steps(8, end) infinite; }
+}
+@keyframes mini-type-first {
+  0%, 6% { clip-path: inset(0 100% 0 0); }
+  34%, 100% { clip-path: inset(0); }
+}
+@keyframes mini-type-second {
+  0%, 35% { clip-path: inset(0 100% 0 0); }
+  62.67%, 100% { clip-path: inset(0); }
+}
+.mini-quality-marquee {
+  --photo-strip-height: 59.25%;
+  --photo-edge-cover: 2px;
+  position: absolute;
+  inset: 0 10.42% auto 13.26%;
+  height: calc(var(--photo-strip-height) + var(--photo-edge-cover));
+  overflow: hidden;
+  background: #1f1f1f;
+}
+.mini-quality-track {
+  display: flex;
+  width: 200%;
+  height: calc(100% - var(--photo-edge-cover));
+}
+.mini-quality-track span {
+  flex: 0 0 50%;
+  /* Crop the baked-in frame edges before repeating the photo strip. */
+  background: url('./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/網頁-1.png')
+    -13.91cqw calc(-1.03 * (12474 / 5760 * 100cqw * .4086 + var(--capture-edge-trim) * 100cqw / 1350))
+    / 103cqw auto no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-quality-track { animation: mini-brand-scroll 36s linear infinite reverse; }
+}
+.mini-story-photos {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-story-photos.has-story-photos {
+    position: absolute;
+    inset: 0 10.65% 1% 13.3%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 48.9% 51.1%;
+  }
+  .mini-story-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.1cqw;
+  }
+  .mini-story-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+  }
+  .mini-story-photo--upper-left { grid-area: 1 / 1; }
+  .mini-story-photo--upper-right { grid-area: 1 / 3; }
+  .mini-story-photo--lower-left { grid-area: 2 / 1; }
+  .mini-story-photo--lower-right { grid-area: 2 / 3; }
+  .mini-story-photo--upper-right::after,
+  .mini-story-photo--lower-left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .mini-story-photo--upper-right::after { border-left: max(1px, .09cqw) solid #101010; }
+  .mini-story-photo--lower-left::after { border-right: max(1px, .09cqw) solid #101010; }
+  .is-story-playing .mini-story-photo--upper-left img {
+    animation: mini-story-pan 20s linear both;
+  }
+  .is-story-playing .mini-story-photo--upper-right img {
+    animation: mini-story-pan 18s linear both;
+  }
+  .is-story-playing .mini-story-photo--lower-right img {
+    --pan-distance: 17%;
+    --pan-origin: right center;
+    animation: mini-story-pan 20s linear both;
+  }
+  .is-story-playing .mini-story-photo--lower-left img {
+    animation: mini-story-zoom 18s linear both;
+  }
+}
+@keyframes mini-story-pan {
+  from { transform: translateX(0) scale(1); transform-origin: var(--pan-origin, left center); }
+  to { transform: translateX(var(--pan-distance, -17%)) scale(1.17); transform-origin: var(--pan-origin, left center); }
+}
+@keyframes mini-story-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.18); }
+}
+.mini-web-nav {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 13.26%;
+  /* Crop the page-height export while keeping the logo and bottom icons visible. */
+  height: 100%;
+  object-fit: cover;
+  object-position: center 2.5%;
+}
+.mini-top {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: clamp(28px, 4.1vw, 59px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--heading);
+  color: #fff;
+  text-decoration: none;
+  font-size: clamp(7px, .75vw, 12px);
+}
+.mini-top span { line-height: 1; }
+.mini-brand-strip {
+  display: flex;
+  align-items: center;
+  height: clamp(25px, 3.55vw, 51px);
+  overflow: hidden;
+  color: #3E3E3E;
+  font: 10px Georgia, serif;
+  white-space: nowrap;
+}
+.mini-brand-track { display: flex; flex: none; }
+@media (min-width: 681px) and (prefers-reduced-motion: no-preference) {
+  .mini-interface.has-active-panel .mini-showcase-panel:not(.is-active-panel) .mini-brand-track {
+    animation-play-state: paused;
+  }
+  .mini-interface.has-active-panel .mini-showcase-panel {
+    transition: opacity 450ms ease-in-out;
+  }
+  .mini-interface.has-active-panel .mini-showcase-panel:not(.is-active-panel, :focus-within) {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-brand-track { animation: mini-brand-scroll 28s linear infinite; }
+}
+.mini-phone-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.mini-phone-card {
+  position: relative;
+  aspect-ratio: 665 / 530;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+}
+.mini-phone {
+  position: absolute;
+  top: 18.49%;
+  left: 24.66%;
+  width: 50.68%;
+  aspect-ratio: 383 / 785;
+}
+.mini-phone-frame { position: absolute; top: 0; width: 100%; }
+.mini-phone-screen {
+  position: absolute;
+  inset: 1.53% 3.92%;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 14% / 7%;
+  background: #222;
+}
+.mini-phone-navigation {
+  position: absolute;
+  inset: 5.6% 0 auto;
+  height: 9.5%;
+  background: #222 url('./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/手機-1.jpg') center top / 100% auto no-repeat;
+}
+.mini-phone-scroll {
+  position: absolute;
+  inset: 15.1% 0 0;
+  overflow: hidden;
+}
+.mini-phone-segment img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mini-phone-segment + .mini-phone-segment {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-phone-card.is-scroll-revealing .mini-phone-segment {
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
+    will-change: transform;
+    animation: mini-phone-scroll 42s linear infinite;
+    animation-delay: calc(-21s - var(--phone-scroll-phase, 0s));
+  }
+  .mini-phone-card.is-scroll-revealing .mini-phone-segment + .mini-phone-segment {
+    animation-delay: calc(0s - var(--phone-scroll-phase, 0s));
+  }
+  .mini-phone-card--brand { --phone-scroll-phase: 1.5s; }
+}
+@keyframes mini-phone-scroll {
+  from { transform: translateY(100%); }
+  to { transform: translateY(-100%); }
+}
+.mini-phone-island {
+  z-index: 3;
+  clip-path: inset(2.5% 33% 91% 33%);
+}
+
+.mini-reflection {
+  display: grid;
+  grid-template-columns: minmax(0, 347fr) minmax(0, 528fr);
+  align-items: center;
+  gap: clamp(24px, 10vw, 165px);
+  min-height: min(52vw, 703px);
+  margin-top: var(--section-gap);
+  padding: clamp(28px, 10.8vw, 156px);
+  border-radius: var(--radius);
+  background: var(--box-surface);
+}
+.mini-copy h2 { color: var(--heading); font-family: var(--zev-heading-font); font-weight: var(--section-title-weight); }
+.mini-copy p { margin: 0; font-size: var(--body-size); line-height: var(--body-leading); letter-spacing: var(--body-tracking); }
+.mini-copy p + p { margin-top: 10px; }
+.mini-copy strong { font-weight: 500; }
+.mini-comparison { display: grid; grid-template-columns: minmax(0, 298fr) minmax(0, 230fr); gap: 30px; }
+.mini-comparison figure { margin: 0; }
+.mini-comparison figcaption { margin-bottom: 19px; text-align: center; font-weight: 700; }
+.mini-comparison-pages {
+  position: relative;
+  aspect-ratio: 298 / 197;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.mini-comparison figure:nth-child(2) .mini-comparison-pages { aspect-ratio: 230 / 197; }
+.mini-comparison-pages img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mini-comparison-pages img + img { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .mini-reflection.is-scroll-revealing .mini-comparison-pages img {
+    animation: mini-comparison-slide 10s -2s infinite;
+  }
+  .mini-reflection.is-scroll-revealing .mini-comparison-pages img + img {
+    visibility: visible;
+    animation-delay: -7s;
+  }
+}
+@keyframes mini-comparison-slide {
+  0%, 40%, 100% { transform: translateY(0); }
+  50% { transform: translateY(100%); animation-timing-function: steps(1, end); }
+  50.01%, 90% { transform: translateY(-100%); }
+}
+.mini-team { width: min(100% - 2 * var(--inset), 788px); margin-inline: auto; padding-block: var(--section-end-gap); }
+.mini-team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px; }
+.mini-team .study-role { min-height: 230px; padding-inline: clamp(18px, 2.5vw, 36px); }
+.mini-team .study-role :is(h3, h4) { font-weight: var(--section-title-weight); }
+
+.mini-credits { padding-block: var(--section-end-gap); }
+.mini-credits-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 395px) minmax(0, auto);
+  align-items: end;
+  gap: clamp(24px, 4.93vw, 71px);
+  width: min(100% - 2 * var(--inset), 812px);
+  margin-inline: auto;
+}
+.mini-source-list { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 0; margin: 0; list-style: none; }
+.mini-source-list a {
+  display: block;
+  padding: 7px 17px 8px;
+  border-radius: 10px;
+  background: var(--divider);
+  color: var(--ink);
+  font: 500 var(--body-size)/var(--body-leading) var(--body-font);
+  letter-spacing: .03em;
+  text-decoration: none;
+}
+.mini-source-list a:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--divider);
+  text-decoration: none;
+}
+.mini-related { margin-top: 0; }
+.mini-related-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1350 / 300;
+  border-radius: var(--radius);
+  background: #8b8b8b;
+  color: var(--heading);
+  font: var(--section-title-weight) var(--section-title-size)/var(--section-title-leading) var(--zev-heading-font);
+}
+
+@media (max-width: 900px) {
+  .mini-reflection { grid-template-columns: 1fr; padding: 32px var(--inset); }
+}
+@media (max-width: 680px) {
+  .mini-intro { margin-block: 42px 40px; }
+  .mini-logo { width: 60px; }
+  .mini-interface { padding-block: 24px; }
+  .mini-interface > .wrap { padding-inline: var(--mobile-min-inset); }
+  .mini-phone-grid, .mini-comparison { gap: 12px; }
+  .mini-comparison figcaption { margin-bottom: 8px; }
+  .mini-reflection { padding-inline: var(--mobile-min-inset); }
+  .mini-team, .mini-credits-inner { width: calc(100% - 2 * var(--mobile-min-inset)); }
+  .mini-team-grid, .mini-credits-inner { grid-template-columns: 1fr; gap: 16px; }
+  .mini-related { margin-top: 0; }
+}

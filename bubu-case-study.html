@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-Hant" class="bubu-project-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="補補 Bubu 補貨管理工具的專案研究。">
+  <title>補補 Bubu — 專案研究 | PORTFOLIO 2026</title>
+  <link rel="stylesheet" href="./project-page-spec.css">
+  <link rel="stylesheet" href="./bubu.css">
+  <link rel="stylesheet" href="./bubu-case-study.css">
+  <script src="./scroll-reveal.js" defer></script>
+  <script src="./study-findings.js" defer></script>
+  <script src="./reminder-gallery.js" defer></script>
+  <script src="./bubu-footer.js" defer></script>
+  <style>
+    .study-intro { margin: 223px var(--inset) 76px; }
+    .study-intro .identity { margin-bottom: 30px; }
+    .study-intro .intro-meta { margin-top: 0; }
+    .study-cover { width: 100%; height: auto; border-radius: var(--radius); }
+    .study-background { margin: 58px var(--inset) 65px; max-width: 514px; }
+    .study-background h2 { color: var(--heading); font-family: var(--zev-heading-font); font-weight: var(--section-title-weight); }
+    .study-background p { margin: 0; font-size: var(--body-size); line-height: var(--body-leading); letter-spacing: .03em; }
+    .study-background p + p { margin-top: 10px; }
+    @media (max-width: 680px) {
+      .study-intro { margin-top: 42px; margin-bottom: 40px; }
+      .study-background { margin-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bubu-project-content">
+  <main class="wrap">
+    <header class="study-intro">
+      <div class="identity">
+        <span class="bubu-logo-area"><img class="bubu-logo" src="./imgs2/1-專案設計/1-補補/logo.svg" alt="" width="74" height="55"></span>
+        <h1>補補Bubu</h1>
+      </div>
+      <div class="intro-meta">
+        <dl>
+          <div><dt>類型</dt><dd>APP設計</dd></div>
+          <div><dt>年份</dt><dd>2026</dd></div>
+          <div><dt>連結</dt><dd><a href="https://home-restock-app.vercel.app/inventory">https://home-restock-app.vercel.app/inventory</a></dd></div>
+        </dl>
+        <a class="case-link" href="./bubu.html"><span>專案展示</span><i class="case-link-arrow" aria-hidden="true"></i></a>
+      </div>
+    </header>
+    <img data-scroll-reveal class="study-cover" src="./imgs2/1-專案設計/1-補補/0-主視覺/補補主視覺-2-1350x703.png" alt="補補手機與網頁版操作介面主視覺" width="1350" height="703">
+    <section class="study-background" aria-labelledby="background-title">
+      <h2 id="background-title">專案背景</h2>
+      <p>生活中，你是否曾經洗澡時才發現洗髮精用完了，或到了賣場，卻想不起來原本要買什麼？</p>
+      <p>日常用品經常在快用完時才被注意到，即使發現需要補貨，也不一定能立即購買。當採買被延後，或交由家人代買時，容易發生遺忘或購買進度不明的情況。</p>
+      <p>因此，我們希望設計一款簡單的補貨管理工具，讓待買需求能被記住，並協助使用者掌握補貨時機。</p>
+    </section>
+    <section class="study-section" aria-labelledby="research-title">
+      <div class="study-research-grid">
+        <div class="study-methods">
+          <div><span>競品分析</span><strong>3<small> 款</small></strong></div>
+          <div><span>問卷調查</span><strong>47<small> 份</small></strong></div>
+          <div><span>深度訪談</span><strong>6<small> 位</small></strong></div>
+        </div>
+        <div>
+          <h2 id="research-title">研究與發現</h2>
+          <p>透過問卷、深度訪談與競品分析，了解使用者的補貨習慣、記錄方式及多人採買情境。</p>
+          <p>研究發現，補貨問題不只在於太晚察覺，更包含待買需求容易遺忘、記錄負擔與採買交接不清。</p>
+          <p>因此，我們將設計重點聚焦於保留待買需求、掌握補貨時機及清楚交接。</p>
+        </div>
+      </div>
+      <div class="study-cards study-findings">
+        <article class="study-finding"><strong class="study-stat">7<span class="study-stat-last-digit">4</span><small>%</small></strong><div><h3>太晚發現</h3><p>在用品用完或快用完時，才發現需要補充。</p></div></article>
+        <article class="study-finding"><strong class="study-stat">6<span class="study-stat-last-digit">8</span><small>%</small></strong><div><h3>容易遺忘</h3><p>知道需要購買用品，後來卻忘記。</p></div></article>
+        <article class="study-finding"><strong class="study-stat study-stat-interview">2<span class="study-stat-separator">/</span><span class="study-stat-last-digit">6</span><small>位</small></strong><div><h3>交接不清</h3><p>請他人代買後，不確定是否已完成購買。</p></div></article>
+      </div>
+    </section>
+    <section class="study-section study-pains" aria-labelledby="pains-title">
+      <h2 id="pains-title">痛點與解法</h2>
+      <div class="study-cards">
+        <article class="study-pain">
+          <p><span>痛點</span>用品快用完，才發現需要補充</p>
+          <p><span>解法</span>依補貨紀錄，預估補貨時間</p>
+          <div class="study-pain-images">
+            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-1-1.png" alt="補貨提醒與預計補貨日" loading="lazy">
+            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-1-2.png" alt="補貨紀錄" loading="lazy">
+          </div>
+        </article>
+        <article class="study-pain">
+          <p><span>痛點</span>發現需補貨，延後買時卻忘記</p>
+          <p><span>解法</span>加入購買清單，保留待買需求</p>
+          <div class="study-pain-images"><img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-2.png" alt="將用品加入購買清單的操作介面" loading="lazy"></div>
+        </article>
+        <article class="study-pain">
+          <p><span>痛點</span>交代購買後，不確定購買進度</p>
+          <p><span>解法</span>認領與接手，掌握購買進度</p>
+          <div class="study-pain-images">
+            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-3-1.png" alt="共享清單的認領操作" loading="lazy">
+            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-3-2.png" alt="共享清單的認領狀態" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="study-section study-iteration" aria-labelledby="iteration-title">
+      <div class="study-narrow">
+        <h2 id="iteration-title">測試與迭代</h2>
+        <p>為確認使用者能否理解並完成補補的主要操作，我們透過情境任務測試與訪談，找出操作流程中的問題，並據此調整介面設計。</p>
+        <p>本次調整已完成實作，改善成效仍需透過後續測試驗證。</p>
+      </div>
+      <div class="study-participants"><i class="fa-solid fa-user" aria-hidden="true"></i>受測者 <strong>7</strong> 位</div>
+      <div class="study-comparisons">
+        <article class="study-comparison">
+          <figure><figcaption>Before</figcaption>
+            <button class="study-comparison-image study-comparison-open" data-scroll-reveal data-gallery-start="0" type="button" aria-haspopup="dialog" aria-controls="study-comparison-gallery" aria-label="放大查看新增空間入口調整前">
+              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-1.png" alt="新增空間入口調整前" width="780" height="1688" loading="lazy">
+              <span class="study-comparison-outline" style="--outline-inset: 40.625% 2.390% 48.897% 2.789%" aria-hidden="true"></span>
+              <span class="study-comparison-outline" style="--outline-inset: 5.699% 57.769% 85.478% 1.195%" aria-hidden="true"></span>
+            </button>
+          </figure>
+          <div class="study-comparison-copy"><strong>5<span class="study-comparison-separator">/</span>7</strong> 人<p class="study-comparison-finding">找不到新增空間入口</p><h3>設計調整</h3><p>調整導覽列整合首頁與我的用品，調整空間切換入口及「＋」快捷選單，讓主要操作更集中。</p></div>
+          <figure><figcaption>After</figcaption>
+            <button class="study-comparison-image study-comparison-open" data-scroll-reveal data-gallery-start="1" type="button" aria-haspopup="dialog" aria-controls="study-comparison-gallery" aria-label="放大查看新增空間入口調整後">
+              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-2.png" alt="新增空間入口調整後" width="780" height="1688" loading="lazy">
+              <span class="study-comparison-outline" style="--outline-inset: 70.772% 1.195% 1.654% 36.255%" aria-hidden="true"></span>
+            </button>
+          </figure>
+        </article>
+        <article class="study-comparison">
+          <figure><figcaption>Before</figcaption>
+            <button class="study-comparison-image study-comparison-open" data-scroll-reveal data-gallery-start="2" type="button" aria-haspopup="dialog" aria-controls="study-comparison-gallery" aria-label="放大查看補貨流程調整前">
+              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-1.png" alt="補貨流程調整前" width="780" height="1688" loading="lazy">
+              <span class="study-comparison-outline" style="--outline-inset: 63.971% 6.773% 15.257% 6.375%" aria-hidden="true"></span>
+            </button>
+          </figure>
+          <div class="study-comparison-copy"><strong>2<span class="study-comparison-separator">/</span>7</strong> 人<p class="study-comparison-finding">難以估算下次補貨時間</p><h3>設計調整</h3><p>調整補貨方式改以記錄實際補貨為起點，只需填寫用品、數量與日期。</p></div>
+          <figure><figcaption>After</figcaption>
+            <button class="study-comparison-image study-comparison-open" data-scroll-reveal data-gallery-start="3" type="button" aria-haspopup="dialog" aria-controls="study-comparison-gallery" aria-label="放大查看補貨流程調整後">
+              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-3.png" alt="補貨流程調整後" width="780" height="1688" loading="lazy">
+              <span class="study-comparison-outline" style="--outline-inset: 81.618% 2.390% 2.206% 2.390%" aria-hidden="true"></span>
+              <span class="study-comparison-outline" style="--outline-inset: 14.522% 2.390% 50.919% 2.390%" aria-hidden="true"></span>
+            </button>
+          </figure>
+        </article>
+      </div>
+    </section>
+    <section class="study-section study-team" aria-labelledby="team-title">
+      <h2 id="team-title">團隊分工</h2>
+      <div data-scroll-reveal class="study-cards">
+        <article class="study-role"><div class="study-role-group"><h3 class="study-role-personal-title">個人負責項目</h3><h4>UI設計</h4><p>Logo、用品圖示繪製</p><h4>測試與發表</h4><p>可用性測試主持</p><h4>UI／UX 設計與前端實作</h4><p>購買清單頁、設定頁<br>認領、接手、補貨通知、延後通知、空間管理、用品管理<br>RWD響應式版面製作</p></div></article>
+        <article class="study-role"><div class="study-role-group"><h3 class="study-role-member-title">組員負責項目</h3><h4>UI設計</h4><p>Design system</p><h4>測試與發表</h4><p>腳本規劃與測試紀錄</p><h4>UI／UX 設計與前端實作</h4><p>我的用品頁<br>補貨明細、記錄補貨、新增用品、篩選用品與用品狀態</p></div></article>
+        <article class="study-role"><h3>共同協作</h3><h4>使用者研究</h4><p>使用者研究、資料整理與交叉比對</p><h4>設計規劃</h4><p>視覺方向討論、規格書與決策紀錄</p><h4>測試與決策</h4><p>測試結果分析、設計修改討論</p></article>
+      </div>
+    </section>
+    <section class="study-section study-reflection" aria-labelledby="reflection-title">
+      <div class="study-reflection-copy">
+        <h2 id="reflection-title">專案反思</h2>
+        <p>這次專案讓我體會到，介面設計不只是安排功能與視覺，更需要透過測試確認使用者是否能理解操作。</p>
+        <p>從導覽入口與補貨流程的調整中，我們也重新檢視了使用者真正需要完成的任務，而不只是讓功能可以操作。</p>
+      </div>
+      <div class="case-actions">
+        <a class="case-link" href="./bubu.html"><span>專案展示</span><i class="case-link-arrow" aria-hidden="true"></i></a>
+        <a class="case-link" href="https://home-restock-app.vercel.app/inventory" target="_blank" rel="noopener noreferrer"><span>體驗補補</span><i class="case-link-arrow" aria-hidden="true"></i></a>
+      </div>
+    </section>
+    <section class="related-projects" aria-labelledby="related-title">
+      <h2 id="related-title">其他作品</h2>
+      <a data-scroll-reveal class="related-card daymate-preview" href="./daymate.html">
+        <span class="daymate-preview-logo" aria-hidden="true">
+          <img class="daymate-preview-base" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/logo-base.svg" alt="">
+          <img class="daymate-preview-mark" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/logo-mark.svg" alt="">
+          <img class="daymate-preview-bell" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/bell.svg" alt="">
+        </span>
+        <span class="daymate-preview-copy">
+          <span class="daymate-preview-title">Daymate</span>
+          <span class="daymate-preview-tagline">生活待辦與行程提醒</span>
+        </span>
+        <img class="daymate-preview-phone" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/phone.png" alt="" width="830" height="1686">
+        <span class="daymate-preview-overlay" aria-hidden="true">
+          <span>Daymate</span>
+          <span>生活待辦與行程提醒</span>
+        </span>
+      </a>
+    </section>
+  </main>
+  </div>
+  <dialog class="reminder-gallery" id="study-comparison-gallery" data-gallery-all-widths aria-labelledby="study-comparison-gallery-title">
+    <div class="reminder-gallery-inner">
+      <header class="reminder-gallery-header" tabindex="-1" autofocus>
+        <form method="dialog">
+          <button type="submit" aria-label="關閉圖片視窗"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </form>
+      </header>
+      <div class="reminder-gallery-stage">
+        <div class="study-comparison-image" data-gallery-slide data-gallery-title="新增空間入口調整前">
+          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-1.png" alt="新增空間入口調整前" width="780" height="1688" loading="lazy">
+          <span class="study-comparison-outline" style="--outline-inset: 40.625% 2.390% 48.897% 2.789%" aria-hidden="true"></span>
+          <span class="study-comparison-outline" style="--outline-inset: 5.699% 57.769% 85.478% 1.195%" aria-hidden="true"></span>
+        </div>
+        <div class="study-comparison-image" data-gallery-slide data-gallery-title="新增空間入口調整後" hidden>
+          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-2.png" alt="新增空間入口調整後" width="780" height="1688" loading="lazy">
+          <span class="study-comparison-outline" style="--outline-inset: 70.772% 1.195% 1.654% 36.255%" aria-hidden="true"></span>
+        </div>
+        <div class="study-comparison-image" data-gallery-slide data-gallery-title="補貨流程調整前" hidden>
+          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-1.png" alt="補貨流程調整前" width="780" height="1688" loading="lazy">
+          <span class="study-comparison-outline" style="--outline-inset: 63.971% 6.773% 15.257% 6.375%" aria-hidden="true"></span>
+        </div>
+        <div class="study-comparison-image" data-gallery-slide data-gallery-title="補貨流程調整後" hidden>
+          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-3.png" alt="補貨流程調整後" width="780" height="1688" loading="lazy">
+          <span class="study-comparison-outline" style="--outline-inset: 81.618% 2.390% 2.206% 2.390%" aria-hidden="true"></span>
+          <span class="study-comparison-outline" style="--outline-inset: 14.522% 2.390% 50.919% 2.390%" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="reminder-gallery-controls">
+        <button type="button" data-gallery-step="-1" aria-label="上一張"><i class="fa-solid fa-caret-left" aria-hidden="true"></i></button>
+        <h2 id="study-comparison-gallery-title" aria-live="polite" aria-atomic="true">新增空間入口調整前</h2>
+        <button type="button" data-gallery-step="1" aria-label="下一張"><i class="fa-solid fa-caret-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </dialog>
+  <footer class="page-footer" aria-label="頁尾">
+    <div class="contact-band">
+      <div class="contact-inner">
+        <strong class="contact-brand">03 design</strong>
+        <address>
+          <span>Mei-Fang Zheng</span>
+          <a href="mailto:threee03.design@gmail.com">threee03.design@gmail.com</a>
+        </address>
+        <div class="contact-links">
+          <span>Resume</span>
+          <span>Instagram</span>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 03design</p>
+      </div>
+    </div>
+    <div class="footer-art" aria-hidden="true">
+      <div class="footer-track">
+        <div class="footer-sequence">
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+          <span class="footer-mark">
+            <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+            <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
