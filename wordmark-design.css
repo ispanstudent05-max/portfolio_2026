@@ -72,3 +72,10 @@
   height: 70%;
 }
 
+
+@media (max-width: 680px) {
+  .wordmark-hero {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+}

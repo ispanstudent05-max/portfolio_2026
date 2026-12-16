@@ -175,3 +175,42 @@
 .collection-beitou-map .collection-beitou-full-map {
   height: 82.5%;
 }
+
+/* Keep percentage-based artwork and animation coordinates on the original canvas. */
+.collection-artboard { display: contents; }
+
+@media (max-width: 680px) {
+  .collection-project:where(:not(.spring-project)) :is(.collection-work + .collection-work, .illustration-group, .wordmark-pair) {
+    margin-top: 30px;
+    padding-top: 29px;
+  }
+
+  .collection-panel:has(> .collection-artboard) {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    aspect-ratio: 3 / 2;
+  }
+
+  .collection-artboard {
+    display: block;
+    position: relative;
+    width: min(100%, calc(100% * 2 / 3 * (var(--ratio))));
+    aspect-ratio: var(--ratio);
+  }
+
+  /* Keep the peak about 34% down the mobile frame, moving the sparks with it. */
+  .collection-mountain > .collection-artboard {
+    width: 100%;
+    align-self: end;
+    transform: translateY(18%);
+  }
+
+  .collection-beitou-map .collection-beitou-full-map {
+    transform: scale(1.3);
+  }
+
+  .collection-object-carousel .collection-artboard {
+    overflow: hidden;
+  }
+}

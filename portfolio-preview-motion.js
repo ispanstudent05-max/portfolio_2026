@@ -8,6 +8,8 @@
   const bubuDesktopSlideDuration = 750;
   const bubuDesktopHoldDuration = 3000;
   const bellDuration = 1000;
+  const daymateLiftDuration = 650;
+  const daymatePhoneStart = bellDuration + daymateLiftDuration;
   const daymatePhoneStagger = 250;
   const daymatePhoneDuration = 500;
 
@@ -68,12 +70,19 @@
 
     preview.classList.remove('is-preview-waiting');
     playLogo(preview);
+    const brand = preview.querySelector('.portfolio-preview-brand');
+    brand.animate([{ transform: 'none' }, { transform: getComputedStyle(brand).transform }], {
+      delay: bellDuration,
+      duration: daymateLiftDuration,
+      easing: 'cubic-bezier(.45, 0, .25, 1)',
+      fill: 'backwards'
+    });
     phones.forEach((phone, index) => {
       phone.animate(
         [{ opacity: 0, transform: 'translateY(24%)' }, { opacity: 1, transform: 'none' }],
         {
           duration: daymatePhoneDuration,
-          delay: bellDuration + index * daymatePhoneStagger,
+          delay: daymatePhoneStart + index * daymatePhoneStagger,
           fill: 'backwards',
           easing: 'ease-out'
         }
@@ -177,7 +186,7 @@
           if (isDaymate && compact.matches) {
             repeatDelay = taskScrollDuration + 500;
           } else if (isDaymate) {
-            repeatDelay = bellDuration + 2 * daymatePhoneStagger + daymatePhoneDuration + 3000;
+            repeatDelay = daymatePhoneStart + 2 * daymatePhoneStagger + daymatePhoneDuration + 3000;
           } else if (!isDaymate && !compact.matches) {
             repeatDelay = bubuDesktopEntryDuration + bubuDesktopSlideDuration + bubuDesktopHoldDuration;
           }

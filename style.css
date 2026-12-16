@@ -23,6 +23,11 @@ body.is-category-view { overflow: auto; }
 .is-category-view .view-window { overflow: visible; }
 .is-category-view .panel-category { position: static; display: block; border: 0; padding: 0; overflow: visible; transform: none; transition: none; }
 .category-page { width: 100%; max-width: none; }
+body[data-overview-only] .portfolio-nav { display: none; }
+body[data-overview-only] .portfolio-nav + .portfolio-category {
+  margin-top: 0;
+  padding-top: clamp(24px, 6vw, 48px);
+}
 .portfolio-nav,
 .portfolio-category {
   width: calc(100% - 2 * var(--desktop-outer));
@@ -33,8 +38,8 @@ body.is-category-view { overflow: auto; }
 .portfolio-nav .back-link { min-height: 44px; font-size: 16px; }
 .portfolio-category { margin-top: 149px; scroll-margin-top: 32px; }
 .portfolio-category + .portfolio-category {
-  margin-top: 120px;
-  padding-top: 119px;
+  margin-top: calc(var(--section-end-gap) / 2);
+  padding-top: calc(var(--section-end-gap) / 2 - 1px);
   border-top: 1px solid var(--divider);
 }
 .portfolio-category h1 {
@@ -382,6 +387,13 @@ body.is-category-view { overflow: auto; }
     to { transform: translateX(calc(-100cqw - 100%)); }
   }
 }
+/* Keep the moving multiply layer inside the preview's rounded corners. */
+.portfolio-art:has(> .portfolio-plant-shadow) {
+  clip-path: inset(0 round 20px);
+}
+.portfolio-art:has(> .portfolio-plant-shadow):focus-visible {
+  outline-offset: -3px;
+}
 .portfolio-plant-shadow {
   position: absolute;
   inset: 0;
@@ -461,6 +473,17 @@ body.is-category-view { overflow: auto; }
 }
 .portfolio-footer { margin-top: 120px; }
 .portfolio-footer .copyright { font: inherit; letter-spacing: inherit; }
+@media (width > 760px) {
+  .portfolio-nav {
+    display: flex;
+    align-items: flex-start;
+    height: var(--desktop-content-top);
+    padding-top: var(--desktop-nav-top);
+  }
+  .portfolio-nav .back-link { min-height: 50px; }
+  .portfolio-nav + .portfolio-category { margin-top: 0; }
+  .portfolio-projects { gap: var(--graphic-gallery-gap); }
+}
 @media (width > 900px) {
   .portfolio-nav,
   .portfolio-category { max-width: none; }
@@ -468,7 +491,7 @@ body.is-category-view { overflow: auto; }
   .portfolio-category .portfolio-projects,
   #visual .portfolio-projects {
     --portfolio-card-width: 582px;
-    --portfolio-grid-gap: 24px;
+    --portfolio-grid-gap: var(--graphic-gallery-gap);
     --portfolio-columns: 2;
     display: grid;
     grid-template-columns: repeat(var(--portfolio-columns), minmax(0, 1fr));
@@ -649,11 +672,25 @@ body.is-category-view { overflow: auto; }
     font-weight: 700;
   }
   .portfolio-preview-daymate {
-    --logo-x: 30.89%;
-    --logo-y: 12.31%;
-    --logo-width: 11.62%;
+    --logo-width: 11.62cqw;
     container-type: inline-size;
     background: #fffcf4;
+  }
+  .portfolio-preview-daymate .portfolio-preview-brand {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.03cqw;
+    pointer-events: none;
+    /* Keep the logo's final top edge at 12.31% of the preview. */
+    transform: translateY(calc(12.31% - 50% + var(--logo-width) / 2));
+  }
+  .portfolio-preview-daymate.is-preview-waiting .portfolio-preview-brand { transform: none; }
+  .portfolio-preview-daymate .portfolio-preview-logo {
+    position: relative;
+    inset: auto;
   }
   .portfolio-preview-daymate picture,
   .portfolio-preview-daymate .portfolio-preview-logo::before { display: none; }
@@ -663,9 +700,6 @@ body.is-category-view { overflow: auto; }
   }
   .portfolio-preview-daymate.is-preview-waiting .portfolio-preview-phones img { opacity: 0; }
   .portfolio-preview-daymate .portfolio-preview-copy {
-    position: absolute;
-    top: 14.87%;
-    left: 45.54%;
     display: grid;
     gap: .8cqw;
     color: #344c3d;
@@ -700,48 +734,68 @@ body:not(.is-home-view):not(.is-category-view) > .portfolio-footer { display: no
 .is-home-view .stage { display: block; max-width: 1078px; height: auto; min-height: 0; }
 .is-home-view .view-window { height: 600px; }
 .is-home-view .panel-works { padding: 0; background: #4d4d4d; overflow: hidden; container-type: inline-size; }
-.home-work-backdrop, .home-work-shade { position: absolute; inset: 0; width: 100%; }
-.home-work-backdrop { height: 74.3%; object-fit: cover; object-position: center; }
-.home-work-shade { height: 74.3%; background: linear-gradient(180deg, transparent 28%, #4d4d4d 96%); }
+.home-work-link { position: absolute; inset: 0; text-decoration: none; }
+.home-work-link:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+.home-work-backdrop, .home-work-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home-work-backdrop { object-fit: cover; object-position: center top; }
+.home-work-shade {
+  background: linear-gradient(180deg, #ffffff00 22%, rgb(79 79 79 / 70%) 90%, #353535 100%);
+}
 .home-work-caption {
   position: absolute;
-  inset: 41% 16px auto;
+  inset: auto 16px 265px;
   text-align: center;
   color: #fff;
 }
 .home-work-caption h1 { margin: 0; font-size: clamp(20px, 2.97cqw, 32px); font-weight: 700; line-height: 1.25; }
 .home-work-meta { display: flex; gap: 24px; justify-content: center; margin-top: 12px; font-size: 15px; }
 .home-work-carousel {
+  --card-width: clamp(93.75px, 17.175cqw, 185.25px);
+  --expanded-width: min(243px, 35.25cqw);
+  --card-gap: 15px;
   position: absolute;
-  inset: auto 0 5.3%;
+  inset: auto 0 30px;
   overflow: auto hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
+.home-work-carousel.is-dragging,
+.home-work-carousel.is-dragging .home-work-card { cursor: grabbing; }
 .home-work-track {
   position: relative;
   display: flex;
   align-items: center;
   width: max-content;
-  gap: 2.5cqw;
-  padding-block: clamp(15px, 2.75cqw, 30px);
+  gap: var(--card-gap);
+  padding-block-start: calc((var(--expanded-width) - var(--card-width)) * 240 / 310 + 2px);
+}
+/* Measure the responsive expanded width without adding a flex item. */
+.home-work-track::before {
+  content: "";
+  position: absolute;
+  width: var(--expanded-width);
+  visibility: hidden;
 }
 .home-work-card {
   --spread: 0px;
-  --card-width: clamp(125px, 22.9cqw, 247px);
-  --expanded-width: min(324px, 47cqw);
+  --expanded-scale: calc(var(--expanded-width) / var(--card-width));
   flex: none;
   width: var(--card-width);
   aspect-ratio: 310 / 240;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 15px;
   background: #f2f2f2;
+  transform-origin: center bottom;
   transform: translateX(var(--spread));
 }
 .home-work-card.is-expanded {
   position: relative;
   z-index: 1;
-  transform: scale(calc(var(--expanded-width) / var(--card-width)));
+  --expanded-radius: calc(20px / var(--expanded-scale));
+  border-radius: var(--expanded-radius);
+  clip-path: inset(0 round var(--expanded-radius));
+  background: transparent;
+  transform: scale(var(--expanded-scale));
 }
 .home-work-card:has(~ .is-expanded) {
   --spread: calc((var(--card-width) - var(--expanded-width)) / 2);
@@ -750,13 +804,15 @@ body:not(.is-home-view):not(.is-category-view) > .portfolio-footer { display: no
   --spread: calc((var(--expanded-width) - var(--card-width)) / 2);
 }
 .home-work-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-work-card.is-expanded img {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+}
 .home-work-card:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 @media (prefers-reduced-motion: no-preference) {
   .home-work-card { transition: transform .28s var(--ease); }
-}
-@media (min-width: 761px) {
-  .home-work-caption { inset-block-start: 33%; }
-  .home-work-track { gap: 4.7cqw; padding-block: 34px; }
 }
 @media (max-width: 760px) {
   .is-home-view .sidebar { width: 100%; padding: 12px 20px; }
@@ -766,7 +822,8 @@ body:not(.is-home-view):not(.is-category-view) > .portfolio-footer { display: no
   .is-home-view .app-shell { padding-block: 0 48px; }
   .is-home-view .main-area { padding: 16px 20px 0; }
   .is-home-view .view-window { height: auto; aspect-ratio: 1078 / 700; min-height: 390px; }
-  .home-work-caption { inset-block-start: 35%; }
-  .home-work-track { gap: 26px; padding-block: 24px; }
+  .home-work-carousel {
+    --expanded-width: clamp(var(--card-width), 35.25cqw, min(243px, var(--card-width) + 45px));
+  }
   .home-work-meta { font-size: 13px; }
 }

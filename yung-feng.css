@@ -196,6 +196,33 @@
 }
 
 @media (max-width: 680px) {
+  .bubu-project-content.yf-project:not(.spring-project) {
+    --outer: 30px;
+    --graphic-gallery-gap: 20px;
+    --yf-card-radius: 10px;
+  }
+
+  /* Extend solid backdrops without cropping the printed work. */
+  .yf-stage:is(.yf-full, .architecture-banner, .plant-banner, .gold-draft) {
+    aspect-ratio: 3 / 2;
+  }
+  .yf-full img { width: 68%; }
+  .yf-stage.gold-draft img { width: 37%; }
+  .gold-project .yf-opening,
+  .yf-stage.plant-stamps {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--yf-card-radius);
+    background: var(--box-surface);
+  }
+  .gold-project .yf-opening img {
+    width: 110%;
+    max-width: none;
+  }
+  .yf-stage.plant-stamps { background: var(--off-white); }
+
   .yf-intro { grid-template-columns: 1fr; padding-inline: var(--mobile-min-inset); }
   .yf-detail-group {
     grid-template-columns: minmax(0, 1fr);
@@ -212,4 +239,42 @@
 
 .yf-related-grid a {
   position: relative;
+}
+
+.graphic-viewer-open { display: none; }
+@media (max-width: 680px) {
+  .spring-frame:has(> .graphic-viewer-open) { position: relative; }
+  .graphic-viewer-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    outline-offset: -4px;
+  }
+  #graphic-viewer {
+    width: calc(100% - 16px);
+    height: calc(100dvh - 32px);
+  }
+  #graphic-viewer .reminder-gallery-inner:focus { outline: none; }
+  #graphic-viewer .reminder-gallery-inner {
+    grid-template-rows: 44px minmax(0, 1fr);
+    padding: 0 8px 12px;
+  }
+  #graphic-viewer .reminder-gallery-header { margin: 0; }
+  #graphic-viewer .reminder-gallery-stage { container-type: size; }
+  #graphic-viewer [data-gallery-slide] {
+    width: min(100cqw, 100cqh * var(--art-ratio));
+    aspect-ratio: var(--art-ratio);
+    overflow: hidden;
+  }
+  #graphic-viewer [data-gallery-slide] > * {
+    width: 100%;
+    height: 100%;
+  }
 }

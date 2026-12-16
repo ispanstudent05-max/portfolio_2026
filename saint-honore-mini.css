@@ -379,7 +379,7 @@
 .mini-team .study-role { min-height: 230px; padding-inline: clamp(18px, 2.5vw, 36px); }
 .mini-team .study-role :is(h3, h4) { font-weight: var(--section-title-weight); }
 
-.mini-credits { padding-block: var(--section-end-gap); }
+.mini-credits { padding-top: var(--section-end-gap); }
 .mini-credits-inner {
   display: grid;
   grid-template-columns: minmax(0, 395px) minmax(0, auto);
@@ -404,16 +404,6 @@
   color: var(--divider);
   text-decoration: none;
 }
-.mini-related { margin-top: 0; }
-.mini-related-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1350 / 300;
-  border-radius: var(--radius);
-  background: #8b8b8b;
-  color: var(--heading);
-  font: var(--section-title-weight) var(--section-title-size)/var(--section-title-leading) var(--zev-heading-font);
-}
 
 @media (max-width: 900px) {
   .mini-reflection { grid-template-columns: 1fr; padding: 32px var(--inset); }
@@ -428,5 +418,4 @@
   .mini-reflection { padding-inline: var(--mobile-min-inset); }
   .mini-team, .mini-credits-inner { width: calc(100% - 2 * var(--mobile-min-inset)); }
   .mini-team-grid, .mini-credits-inner { grid-template-columns: 1fr; gap: 16px; }
-  .mini-related { margin-top: 0; }
 }

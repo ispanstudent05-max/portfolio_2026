@@ -241,3 +241,495 @@
     display: none;
   }
 }
+
+/* Repeat one 105px row at the original 430 × 419 design size. */
+.lucky-marquee {
+  opacity: .7;
+  position: absolute;
+  left: calc(-24 / 430 * 100%);
+  top: calc(-52 / 419 * 100%);
+  width: calc(482 / 430 * 100%);
+  height: calc(630 / 419 * 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.lucky-marquee img {
+  position: static;
+  width: 100%;
+  height: calc(93 / 105 * 100%);
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lucky-marquee { animation: lucky-rise 0.5s linear infinite; }
+}
+
+@keyframes lucky-rise {
+  to { transform: translateY(calc(-100% / 6)); }
+}
+
+/* Both 錢 layers share the original crop and split at the transparent gap. */
+.lucky-black-cat .lucky-letter:nth-child(1) { clip-path: inset(0 50% 0 0); }
+.lucky-black-cat .lucky-letter:nth-child(2) { clip-path: inset(0 0 0 50%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lucky-black-cat.letters-pending .lucky-letter { opacity: 0; }
+
+  .lucky-black-cat.letters-enter .lucky-letter {
+    animation: lucky-letter-drop 600ms linear var(--drop-delay, 0ms) both;
+  }
+
+  .lucky-black-cat .lucky-letter:nth-child(2) { --drop-delay: 180ms; }
+  .lucky-black-cat .lucky-letter:nth-child(3) { --drop-delay: 780ms; }
+  .lucky-black-cat .lucky-letter:nth-child(4) { --drop-delay: 960ms; }
+}
+
+@keyframes lucky-letter-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-95%);
+    animation-timing-function: cubic-bezier(.45, 0, .85, .5);
+  }
+  10% { opacity: 1; }
+  52% { transform: translateY(0); }
+  56% { transform: translate(1px, 2px); }
+  61% { transform: translate(-1px, -4%); }
+  66% { transform: translate(.6px, -6%); }
+  74% { transform: translate(-.5px, 1px); }
+  82% { transform: translate(.25px, -1.8%); }
+  90% { transform: translateY(.5px); }
+  100% { opacity: 1; transform: none; }
+}
+
+.lucky-black-cat { container-type: inline-size; }
+
+.lucky-black-cat .lucky-letter img,
+.lucky-black-cat .lucky-letter::after {
+  position: absolute;
+  left: var(--art-x);
+  top: var(--art-y);
+  width: var(--art-w);
+  height: var(--art-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lucky-black-cat.letters-enter .lucky-letter::after,
+  .pets-finale span::after {
+    content: "";
+    pointer-events: none;
+    mask: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字1-1.png") center / 100% 100% no-repeat;
+    background: linear-gradient(105deg, transparent 18%, #ffcf63 42%, #fff 50%, #ffdf88 58%, transparent 82%) no-repeat;
+    background-size: 24cqw 100%;
+    opacity: 0;
+    animation: lucky-letter-shine 750ms linear var(--shine-delay, 1660ms) 2;
+  }
+}
+
+/* Align the light across the four different image crops. */
+@keyframes lucky-letter-shine {
+  from { opacity: 1; background-position: calc(-24cqw - var(--shine-origin)) 0; }
+  to { opacity: 1; background-position: calc(100cqw - var(--shine-origin)) 0; }
+}
+
+.lucky-dog .dog-marquee { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lucky-dog { container-type: inline-size; }
+  .lucky-dog .lucky-letter { opacity: 0; }
+  .lucky-dog.dog-hold .lucky-letter { opacity: 1; }
+
+  .lucky-dog.dog-playing .dog-marquee {
+    display: block;
+    left: 0;
+    top: -5.5%;
+    width: 365%;
+    height: auto;
+    animation: dog-pass 4s linear both;
+  }
+
+  .lucky-dog.dog-playing .lucky-letter {
+    transform-origin: center bottom;
+    animation: dog-letter-park 600ms cubic-bezier(.18, .68, .32, 1) var(--entry) both;
+  }
+
+  .lucky-dog .lucky-letter:nth-child(1) { --entry: 4s; }
+  .lucky-dog .lucky-letter:nth-child(2) { --entry: 4.2s; }
+  .lucky-dog .lucky-letter:nth-child(3) { --entry: 4.4s; }
+  .lucky-dog .lucky-letter:nth-child(4) { --entry: 4.6s; }
+}
+
+@keyframes dog-pass {
+  from { transform: translateX(100cqw); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes dog-letter-park {
+  from { opacity: 1; left: var(--entry-left, 100%); transform: none; }
+  48% { transform: none; }
+  70% { transform: skewX(5deg); animation-timing-function: ease-out; }
+  to { opacity: 1; left: var(--x); transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #lucky-pets.is-scroll-revealing {
+    --opening-hold: 1500ms;
+    --opening-fade: 300ms;
+    --opening-time: calc(var(--opening-hold) + var(--opening-fade));
+    --pattern-time: 7s;
+    --intro-time: calc(var(--opening-time) + var(--pattern-time));
+    --walk-time: 1.5s;
+  }
+  #lucky-pets.is-scroll-revealing:not(.pets-hold)::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 73%;
+    width: 17%;
+    height: 3.8%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgb(48 10 8 / 48%) 0%, rgb(48 10 8 / 28%) 60%, transparent 72%);
+    pointer-events: none;
+    opacity: 0;
+    /* First contact occurs 48% into the 850ms fall, 1008ms after the shadow appears. */
+    animation: pet-landing-shadow 1120ms ease-out calc(var(--intro-time) + 2 * var(--walk-time) - 600ms);
+  }
+  #lucky-pets.is-scroll-revealing > img {
+    transform-origin: 50% 96%;
+    animation: pet-walk var(--walk-time) ease-in-out var(--intro-time) both;
+  }
+  #lucky-pets.is-scroll-revealing .pet-orangecat {
+    --side: -1;
+  }
+  #lucky-pets.is-scroll-revealing .pet-dog {
+    --side: 1;
+    animation-delay: calc(var(--intro-time) + var(--walk-time));
+  }
+  #lucky-pets.is-scroll-revealing .pet-blackcat {
+    animation: pet-land 850ms ease-in-out calc(var(--intro-time) + 2 * var(--walk-time)) both;
+  }
+  #lucky-pets.is-scroll-revealing.pets-hold {
+    --hold-time: 1s;
+    --shine-delay: calc(var(--hold-time) + 1300ms);
+    --lower-at: calc(var(--shine-delay) + 2 * 750ms + 1s);
+    --pass-at: calc(var(--lower-at) + 1200ms + 500ms);
+    --jump-at: calc(var(--pass-at) + 4s);
+    --rest-at: calc(var(--jump-at) + 900ms);
+  }
+  #lucky-pets.is-scroll-revealing.pets-hold > img {
+    animation: pets-lower 1200ms ease-in-out var(--lower-at) forwards,
+               pets-hop 900ms ease-in-out var(--jump-at) forwards;
+  }
+}
+
+@keyframes pet-landing-shadow {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
+  24%, 90% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes pet-walk {
+  from { transform: translateX(calc(145% * var(--side))) rotate(calc(10deg * var(--side))); }
+  20% { transform: translate(calc(104% * var(--side)), -3%) rotate(calc(-8deg * var(--side))); }
+  40% { transform: translateX(calc(66% * var(--side))) rotate(calc(8deg * var(--side))); }
+  60% { transform: translate(calc(30% * var(--side)), -3%) rotate(calc(-6deg * var(--side))); }
+  80% { transform: translateX(calc(5% * var(--side))) rotate(calc(4deg * var(--side))); }
+  to { transform: none; }
+}
+
+@keyframes pet-land {
+  from { transform: translateY(var(--pet-drop-start, -165%)); animation-timing-function: ease-in; }
+  48% { transform: translateY(0); }
+  53% { transform: scale(1.06, .91); animation-timing-function: ease-out; }
+  67% { transform: translateY(-14%) scale(.98, 1.03); animation-timing-function: ease-in; }
+  80% { transform: scale(1.025, .96); }
+  90% { transform: translateY(-3%); }
+  to { transform: none; }
+}
+
+.pets-intro { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #lucky-pets.is-scroll-revealing:is(:not(.pets-hold), .pets-outro) .pets-intro {
+    display: block;
+    position: absolute;
+    inset: var(--pets-intro-inset, 0) 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* Freeze the actual opening layers for the last frame, then resume in place. */
+  #lucky-pets.pets-outro .pets-intro {
+    z-index: 1;
+    background: var(--surface);
+    animation: pets-end-frame 500ms;
+  }
+  #lucky-pets.pets-outro .pets-intro * { animation-play-state: paused; }
+  .pets-opening {
+    position: absolute;
+    inset: 0;
+    animation: pets-clear var(--opening-fade) ease-out var(--opening-hold) forwards;
+  }
+  .pets-type {
+    position: absolute;
+    inset: 0;
+    animation: pets-spread var(--pattern-time) var(--opening-time) cubic-bezier(.65, 0, .25, 1) both;
+  }
+  .pets-white {
+    --lettering: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字3-1.png");
+  }
+  .pets-black {
+    --lettering: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字3-2.png");
+    background: white;
+    animation-name: pets-stripe;
+  }
+  .pets-type span {
+    position: absolute;
+    top: -24.69%;
+    width: 50.6%;
+    height: 149.38%;
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+  }
+  .pets-type span:first-child { left: -23.8%; }
+  /* The opening middle row is also the central column of the moving grid. */
+  .pets-type span:nth-child(2) {
+    left: 24.51852%;
+    width: 50.77719%;
+    top: -25.21475%;
+  }
+  .pets-type span:last-child { left: 75.3%; }
+  .pets-type i { background: var(--lettering) center / 100% auto no-repeat; }
+  .pets-black i { opacity: .7; }
+  .pets-white span {
+    animation: pets-scroll 500ms linear calc(var(--opening-time) + 1500ms) 4;
+  }
+  .pets-white span:nth-child(2) { animation-direction: reverse; }
+  .pets-white i {
+    animation: pets-letter-fade var(--pattern-time) ease-out var(--opening-time) both;
+  }
+  .pets-white span:nth-child(2) i:nth-child(4) {
+    --spread-opacity: 1;
+  }
+}
+
+/* Keep the central phrase bright until just before the marquee starts. */
+@keyframes pets-letter-fade {
+  0%, 8% { opacity: 1; }
+  14.2857%, 18% { opacity: var(--spread-opacity, .3); }
+  21.4286%, 50% { opacity: .3; }
+  53%, 100% { opacity: .2; }
+}
+
+@keyframes pets-scroll {
+  to { transform: translateY(calc(100% / 7)); }
+}
+
+/* Full grid at 1s, hold until 1.5s, then scroll until 3.5s. */
+@keyframes pets-spread {
+  0%, 8% { clip-path: inset(39% 25%); }
+  14.2857%, 79% { clip-path: inset(0); }
+  79.01%, 100% { clip-path: inset(50%); }
+}
+
+/* Reveal the matching black artwork through a moving white window. */
+@keyframes pets-stripe {
+  0%, 50% { clip-path: inset(50% 0); }
+  53%, 55% { clip-path: inset(39% 0); }
+  59%, 61% { clip-path: inset(17.66% 0 60.34%); }
+  65% { clip-path: inset(39% 0); }
+  69%, 71% { clip-path: inset(60.34% 0 17.66%); }
+  74% { clip-path: inset(39% 0); }
+  79%, 83% { clip-path: inset(0); }
+  90%, 93% { clip-path: inset(39% 24.5%); }
+  96% { clip-path: inset(39% 33%); }
+  99%, 100% { clip-path: inset(39% 50%); }
+}
+
+.pets-finale { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #lucky-pets.is-scroll-revealing.pets-hold .pets-finale {
+    display: block;
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    pointer-events: none;
+    /* Enlarge for 1300ms, then sweep twice for 750ms each. */
+    animation: pets-finale 2800ms var(--hold-time) both,
+               pets-clear 180ms ease-out var(--lower-at) forwards;
+  }
+  .pets-finale span {
+    position: absolute;
+    left: var(--shine-origin);
+    aspect-ratio: 4365 / 846;
+    background: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字1-1.png") center / contain no-repeat;
+  }
+  .pets-finale span::after {
+    position: absolute;
+    inset: 0;
+  }
+  /* Split the lettering at the transparent gap between 錢錢 and 龍來. */
+  .pets-money {
+    --shine-origin: 6cqw;
+    top: 0;
+    width: 168%;
+    clip-path: inset(0 48.3% 0 0);
+  }
+  .pets-dragon {
+    --shine-origin: -28.7cqw;
+    top: 55%;
+    width: 104.8%;
+    clip-path: inset(0 0 0 51.7%);
+  }
+}
+
+@keyframes pets-finale {
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.32, 0, .2, 1); }
+  46.42857%, 100% { transform: scale(1); }
+}
+
+.pets-blessing { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #lucky-pets.is-scroll-revealing.pets-hold .pets-blessing {
+    display: block;
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    pointer-events: none;
+    animation: pets-rest 1.5s var(--rest-at) forwards;
+  }
+  .pets-blessing::before,
+  .pets-blessing::after {
+    content: "";
+    position: absolute;
+    aspect-ratio: 4365 / 846;
+    background: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字2-1.png") center / contain no-repeat;
+  }
+  .pets-blessing::before {
+    left: 0;
+    top: -4%;
+    width: 202%;
+    animation: pets-pass 4s linear var(--pass-at) both;
+  }
+  .pets-blessing::after {
+    left: -1.85%;
+    top: 14%;
+    width: 103.7%;
+    animation: pets-fade 600ms ease-out var(--jump-at) both;
+  }
+}
+
+@keyframes pets-clear {
+  to { opacity: 0; }
+}
+
+@keyframes pets-lower {
+  0% { transform: none; }
+  11% { transform: scale(1.05, .91); animation-timing-function: ease-out; }
+  22% { transform: translateY(-7%) scale(.97, 1.05); animation-timing-function: ease-in; }
+  40% { transform: translateY(38%) scale(1.04, .94); }
+  46% { transform: translateY(38%); }
+  55% { transform: translate(-2%, 38%) rotate(-6deg); }
+  72% { transform: translate(2%, 38%) rotate(5deg); }
+  87% { transform: translate(-1%, 38%) rotate(-2deg); }
+  100% { transform: translateY(38%); }
+}
+
+@keyframes pets-pass {
+  from { transform: translateX(100cqw); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes pets-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pets-hop {
+  0% { transform: translateY(38%); }
+  20% { transform: translateY(38%) scale(1.06, .9); animation-timing-function: ease-out; }
+  42% { transform: translateY(16%) scale(.96, 1.07); }
+  58% { transform: translateY(5%) scale(.99, 1.03); animation-timing-function: ease-in; }
+  82% { transform: translateY(13.5%) scale(1.02, .97); }
+  100% { transform: translateY(13.5%); }
+}
+
+/* Keep the final composition visible until the animationend handler resets the scene. */
+@keyframes pets-end-frame {
+  from, to { opacity: 1; }
+}
+@keyframes pets-rest {
+  from, to { opacity: 1; }
+}
+
+/* 春節頁保留各圖層原本的座標系，手機版用同色外框補齊留白。 */
+.spring-frame { display: contents; }
+
+@media (max-width: 680px) {
+  .bubu-project-content.spring-project {
+    --outer: 30px;
+    --graphic-gallery-gap: 20px;
+    --yf-card-radius: 10px;
+  }
+  .spring-project .illustration-group {
+    margin-top: 30px;
+    padding-top: 29px;
+  }
+  .spring-frame {
+    display: grid;
+    place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    background: var(--surface);
+    border-radius: var(--yf-card-radius);
+    overflow: hidden;
+  }
+  .spring-frame > .yf-stage {
+    width: 100%;
+    border-radius: 0;
+  }
+  /* Extend the marquee and wipe to the 3:2 frame, keeping the 1350×703 character layout. */
+  .spring-frame > #lucky-pets {
+    overflow: visible;
+    --pets-intro-inset: calc((703 - 900) / 2 / 703 * 100%);
+    --pet-drop-start: -190%;
+  }
+  #lucky-pets .pets-opening {
+    inset-block: calc((900 - 703) / 2 / 900 * 100%);
+  }
+  .spring-bottom { align-items: end; }
+  .spring-frame > #dragon-illustration { width: 150%; }
+
+  /* Grow upward from the frame edge so the unfinished bodies stay cropped. */
+  .spring-frame > #snake-couplet { width: 121%; }
+  .spring-frame > #horse-illustration { width: 118%; }
+  .spring-frame .illustration-snake-coin {
+    left: calc(10% + var(--x) * .8 - var(--w) * .1);
+  }
+  .spring-portrait > .yf-stage {
+    width: calc(100% * 2 / 3 * 430 / 419);
+    overflow: visible;
+  }
+
+  /* Extend the moving lettering across the side margins. */
+  .spring-portrait .lucky-marquee {
+    left: -30%;
+    width: 160%;
+    top: -38%;
+    height: 210%;
+  }
+  .spring-portrait .lucky-marquee img { object-fit: contain; }
+  .spring-portrait .lucky-dog.dog-playing .dog-marquee {
+    animation-name: spring-dog-pass;
+  }
+  .spring-portrait .lucky-dog { --entry-left: 124%; }
+}
+
+@keyframes spring-dog-pass {
+  from { transform: translateX(124cqw); }
+  to { transform: translateX(calc(-100% - 24cqw)); }
+}

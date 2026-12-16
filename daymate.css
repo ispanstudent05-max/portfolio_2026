@@ -363,7 +363,7 @@
 .daymate-feature-panel { height: var(--feature-panel-height); }
 .is-scroll-driven .daymate-feature-panel {
   position: sticky;
-  top: max(0px, calc((100svh - var(--feature-panel-height)) / 2));
+  top: max(var(--nav-space), calc((100svh + var(--nav-space) - var(--feature-panel-height)) / 2));
 }
 .daymate-feature-panel .daymate-feature-device {
   width: 100%;
@@ -416,11 +416,11 @@
   letter-spacing: var(--section-title-tracking);
 }
 @media (max-width: 900px) {
-  .daymate-feature-story { --feature-panel-height: min(560px, calc(100svh - 24px)); }
+  .daymate-feature-story { --feature-panel-height: min(560px, calc(100svh - var(--nav-space) - 24px)); }
   .daymate-feature-panel .daymate-feature-device { max-width: 210px; }
 }
 @media (max-width: 680px) {
-  .daymate-feature-story { --feature-panel-height: min(590px, calc(100svh - 20px)); }
+  .daymate-feature-story { --feature-panel-height: min(590px, calc(100svh - var(--nav-space) - 20px)); }
   .daymate-feature-panel {
     justify-content: center;
     gap: clamp(8px, 2.5svh, 22px);

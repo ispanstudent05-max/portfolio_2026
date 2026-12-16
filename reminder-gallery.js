@@ -51,7 +51,7 @@ document.querySelectorAll('dialog.reminder-gallery').forEach(dialog => {
   }
 
   dialog.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (slides.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     show(selected + (event.key === 'ArrowLeft' ? -1 : 1));
   });
@@ -77,7 +77,7 @@ document.querySelectorAll('dialog.reminder-gallery').forEach(dialog => {
     }
   }
 
-  stage.addEventListener('touchstart', event => startGesture(event.touches, true), {passive: true});
+  stage.addEventListener('touchstart', event => startGesture(event.touches, slides.length > 1), {passive: true});
   stage.addEventListener('touchmove', event => {
     if (!gesture) return;
     if (gesture.mode === 'pinch' && event.touches.length === 2) {
