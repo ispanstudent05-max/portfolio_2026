@@ -188,6 +188,7 @@
   background: var(--light-gray);
   overflow: hidden;
 }
+.yf-related-grid picture { display: block; height: 100%; }
 .yf-related-grid img {
   display: block;
   width: 100%;
@@ -235,6 +236,7 @@
     grid-template-areas: "landscape" "side" "road";
   }
   .yf-related-grid { grid-template-columns: 1fr; }
+  .yf-related-grid a { aspect-ratio: 332 / 173; }
 }
 
 .yf-related-grid a {
