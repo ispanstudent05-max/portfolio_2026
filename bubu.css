@@ -169,8 +169,19 @@ dl { display: grid; gap: 12px; margin: 0; min-width: 0; }
 dl div { display: grid; grid-template-columns: 29px minmax(0, 1fr); gap: 20px; line-height: 25px; letter-spacing: .48px; }
 dt { font-size: var(--meta-label-size); }
 dd { margin: 0; font-size: var(--meta-value-size); font-weight: var(--meta-value-weight); overflow-wrap: anywhere; }
-dd a { text-decoration: none; }
-dd a:hover { text-decoration: underline; }
+dd a {
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-inline: -10px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color .2s ease, color .2s ease;
+}
+dd a:is(:hover, :focus-visible) {
+  background-color: var(--ink);
+  color: #fff;
+}
 @property --case-link-open {
   syntax: "<number>";
   inherits: true;
@@ -625,8 +636,8 @@ h2 { margin: 0 0 16px; font-size: var(--section-title-size); line-height: var(--
   transition: background-color .2s ease, color .2s ease;
 }
 .contact-inner a:is(:hover, :focus-visible) {
-  background-color: var(--light-gray);
-  color: var(--ink);
+  background-color: var(--ink);
+  color: #fff;
 }
 .copyright { grid-area: copyright; margin: 0; justify-self: end; }
 .footer-art {

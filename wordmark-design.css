@@ -2,6 +2,8 @@
   grid-template-columns: minmax(0, 592px) max-content;
 }
 
+.wordmark-project .wordmark-link { margin-top: 28px; }
+
 .wordmark-pair {
   display: grid;
   gap: 30px;

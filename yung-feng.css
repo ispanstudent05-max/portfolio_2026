@@ -11,7 +11,7 @@
   padding-inline: var(--inset);
 }
 .yf-nav a { text-decoration: none; }
-.yf-nav a:hover { text-decoration: underline; }
+.yf-nav a:is(:hover, :focus-visible) { border-radius: 999px; background-color: var(--ink); color: white; }
 
 .yf-stage {
   position: relative;
@@ -260,18 +260,29 @@
     outline-offset: -4px;
   }
   #graphic-viewer {
+    --viewer-clearance: 32px;
+    --viewer-header: 44px;
+    --viewer-bottom: 12px;
+    --art-max-height: calc(100dvh - var(--viewer-clearance) - var(--viewer-header) - var(--viewer-bottom));
     width: calc(100% - 16px);
-    height: calc(100dvh - 32px);
+    /* A modal dialog has fixed insets. Auto height can stretch between them. */
+    height: fit-content;
+    margin: auto;
+    max-height: calc(100dvh - var(--viewer-clearance));
   }
   #graphic-viewer .reminder-gallery-inner:focus { outline: none; }
   #graphic-viewer .reminder-gallery-inner {
-    grid-template-rows: 44px minmax(0, 1fr);
-    padding: 0 8px 12px;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--viewer-header) auto;
+    padding: 0 8px var(--viewer-bottom);
   }
   #graphic-viewer .reminder-gallery-header { margin: 0; }
-  #graphic-viewer .reminder-gallery-stage { container-type: size; }
+  #graphic-viewer .reminder-gallery-stage { grid-template-columns: minmax(0, 1fr); }
   #graphic-viewer [data-gallery-slide] {
-    width: min(100cqw, 100cqh * var(--art-ratio));
+    width: min(100%, calc(var(--art-max-height) * var(--art-ratio)));
+    max-height: none;
+    contain: size;
     aspect-ratio: var(--art-ratio);
     overflow: hidden;
   }

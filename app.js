@@ -1,25 +1,21 @@
 (() => {
   'use strict';
-  const sections = ['works', 'about', 'resume'];
-  const titles = { works: '作品集', about: '關於我', resume: '我的履歷' };
+  const sections = ['home', 'works', 'about', 'resume'];
+  const titles = { home: '首頁', works: '作品集', about: '關於我', resume: '我的履歷' };
   const panels = {
-    works: document.querySelector('#worksPanel'),
+    home: document.querySelector('.panel-works'),
     about: document.querySelector('#aboutPanel'),
     resume: document.querySelector('#resumePanel'),
-    category: document.querySelector('#categoryPanel'),
+    works: document.querySelector('.panel-category'),
   };
   const modal = document.querySelector('#contactModal');
   const contactOpen = document.querySelector('#contactOpen');
   const contactClose = document.querySelector('#contactClose');
-  const viewWindow = document.querySelector('#viewWindow');
   const homeCarousel = document.querySelector('#homeWorkCarousel');
-  const categoryKeys = ['product', 'ui', 'visual'];
-  let categoryOrigin = null;
+  const categoryKeys = ['product', 'ui', 'visual', 'illustration'];
   const overviewOnly = document.body.hasAttribute('data-overview-only');
-  let current = overviewOnly ? 'category' : 'works';
+  let current = overviewOnly ? 'works' : 'home';
   let previousFocus = null;
-  let lockedUntil = 0;
-  let touchStartY = null;
 
   function updateNav() {
     document.querySelectorAll('[data-go]').forEach(button => {
@@ -31,18 +27,13 @@
     const index = Math.max(0, sections.indexOf(current));
     document.querySelector('#previousLabel').textContent = titles[sections[(index + sections.length - 1) % sections.length]];
     document.querySelector('#nextLabel').textContent = titles[sections[(index + 1) % sections.length]];
-    document.querySelector('#stepIndicator').textContent = `${String(index + 1).padStart(2,'0')} / 03`;
+    document.querySelector('#stepIndicator').textContent = `${String(index + 1).padStart(2,'0')} / ${String(sections.length).padStart(2,'0')}`;
   }
-  function showPanel(next, instant=false) {
-    if (!panels[next] || (next === current && !panels.category.classList.contains('is-active'))) return;
+  function showPanel(next) {
+    if (next === current && panels[next].classList.contains('is-active')) return;
     resetPointer();
-    document.body.classList.toggle('is-home-view', next === 'works');
-    document.body.classList.toggle('is-category-view', next === 'category');
-    const previous = panels[current] || panels.works;
-    if(!instant) {
-      previous.classList.remove('is-active');
-      previous.setAttribute('hidden', '');
-    }
+    document.body.classList.toggle('is-home-view', next === 'home');
+    document.body.classList.toggle('is-category-view', next === 'works');
     Object.entries(panels).forEach(([name,panel]) => {
       if(name !== next) { panel.classList.remove('is-active'); panel.setAttribute('hidden',''); }
     });
@@ -53,64 +44,47 @@
     nextPanel.classList.add('is-active');
     current = next;
     startAutoplay();
-    if (next === 'works') window.scrollTo(0, 0);
     updateNav();
   }
-  function cycle(direction) {
-    if(!modal.hidden) return;
-    const now=Date.now();
-    if(now < lockedUntil) return;
-    lockedUntil = now + 620;
-    const index = sections.indexOf(current);
-    showPanel(sections[((index < 0 ? 0 : index) + direction + sections.length) % sections.length]);
-  }
-  function openCategory(key, {updateHash = true, smooth = true, restoreScroll = false, origin = document.activeElement} = {}) {
-    if (!categoryKeys.includes(key)) return;
-    if (current !== 'category') categoryOrigin = origin;
-    showPanel('category');
-    document.querySelectorAll('[data-category-link]').forEach(link => {
-      if (link.dataset.categoryLink === key) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    if (updateHash) history.replaceState(null, '', `#${key}`);
-    // Let the browser restore the original card position on history traversal.
-    if (restoreScroll) return;
-    const heading = document.querySelector(`#${key}Heading`);
-    heading.focus({preventScroll: true});
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelector(`#${key}`).scrollIntoView({behavior: smooth && !reducedMotion ? 'smooth' : 'auto', block: 'start'});
-  }
-  function returnToWorks() {
-    showPanel('works');
-    history.replaceState(null, '', location.pathname + location.search);
-    if (categoryOrigin?.isConnected && categoryOrigin.closest('.sidebar, #worksPanel')) categoryOrigin.focus();
-    else document.querySelector('.sidebar-nav [data-go="works"]').focus();
-  }
-  document.querySelectorAll('[data-category-link]').forEach(link => {
-    link.addEventListener('click', event => {
-      event.preventDefault();
-      openCategory(link.dataset.categoryLink);
-    });
-  });
-  function showLinkedCategory(restoreScroll = false) {
+  function renderRoute(restoreScroll = false) {
     const key = location.hash.slice(1);
-    if (key === 'overview' || (overviewOnly && !categoryKeys.includes(key))) {
-      showPanel('category');
-      document.querySelectorAll('[data-category-link]').forEach(link => link.removeAttribute('aria-current'));
-    } else if (categoryKeys.includes(key)) {
-      openCategory(key, {updateHash: false, smooth: false, restoreScroll});
-    } else if (current === 'category') {
-      returnToWorks();
+    const category = categoryKeys.includes(key);
+    const page = overviewOnly || category || key === 'overview' ? 'works'
+      : sections.includes(key) ? key : 'home';
+    if (!modal.hidden) closeModal();
+    showPanel(page);
+    document.title = page === 'home' ? '03 design Portfolio' : titles[page] + ' | 03 design Portfolio';
+    if (restoreScroll) return;
+    if (category) {
+      document.getElementById(key + 'Heading').focus({preventScroll: true});
+      document.getElementById(key).scrollIntoView({block: 'start'});
+    } else {
+      window.scrollTo(0, 0);
+      if (page === 'works') document.getElementById('productHeading').focus({preventScroll: true});
     }
   }
-  window.addEventListener('hashchange', () => showLinkedCategory());
-  document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click',() => showPanel(button.dataset.go)));
-  document.querySelector('#backToWorks').addEventListener('click',returnToWorks);
+  function navigate(page) {
+    const hash = page === 'home' ? '' : '#' + page;
+    if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
+    renderRoute();
+  }
+  function returnHome() {
+    navigate('home');
+    document.querySelector('.sidebar-nav [data-go="home"]').focus();
+  }
+  function cycle(direction) {
+    navigate(sections[(sections.indexOf(current) + direction + sections.length) % sections.length]);
+  }
+  window.addEventListener('hashchange', () => renderRoute());
+  document.querySelectorAll('[data-go]').forEach(button => {
+    button.addEventListener('click', () => navigate(button.dataset.go));
+  });
+  document.querySelector('.portfolio-nav .back-link').addEventListener('click', returnHome);
   document.querySelector('#prevButton').addEventListener('click',()=>cycle(-1));
   document.querySelector('#nextButton').addEventListener('click',()=>cycle(1));
   const track = homeCarousel.querySelector('.home-work-track');
   const cards = [...track.children];
-  const overview = new Map([...panels.category.querySelectorAll('.portfolio-art')].map(link => [
+  const overview = new Map([...panels.works.querySelectorAll('.portfolio-art')].map(link => [
     link.getAttribute('href'), link,
   ]));
   const backdropLink = document.querySelector('#homeWorkLink');
@@ -325,7 +299,7 @@
 
   function startAutoplay() {
     if (frame || centering || pointer || !carouselVisible || document.hidden ||
-        current !== 'works' || !modal.hidden || !pointerMotion.matches || reducedMotion.matches) return;
+        current !== 'home' || !modal.hidden || !pointerMotion.matches || reducedMotion.matches) return;
     speed = carouselSpeed;
     frame = requestAnimationFrame(moveCarousel);
   }
@@ -402,21 +376,6 @@
   }).observe(homeCarousel);
   window.addEventListener('focus', startAutoplay);
   window.addEventListener('blur', resetPointer);
-  viewWindow.addEventListener('wheel', event => {
-    if(!modal.hidden) return;
-    if(current==='category'||current==='works') return; // allow native scrolling in category list
-    if (homeCarousel.contains(event.target) && (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY))) return;
-    if(Math.abs(event.deltaY)<9) return;
-    event.preventDefault();
-    cycle(event.deltaY>0?1:-1);
-  }, {passive:false});
-  viewWindow.addEventListener('touchstart',e=>{touchStartY = homeCarousel.contains(e.target) ? null : e.touches[0]?.clientY ?? null},{passive:true});
-  viewWindow.addEventListener('touchend',e=>{
-    if(touchStartY===null||current==='category'||current==='works')return;
-    const delta=touchStartY-(e.changedTouches[0]?.clientY??touchStartY);
-    touchStartY=null;
-    if(Math.abs(delta)>45)cycle(delta>0?1:-1);
-  },{passive:true});
   contactOpen.addEventListener('click',()=>{
     previousFocus = document.activeElement;
     resetPointer();
@@ -441,15 +400,11 @@
       }
       return;
     }
-    if (current === 'category') {
-      if (!overviewOnly && e.key === 'Escape') returnToWorks();
+    if (current === 'works') {
+      if (!overviewOnly && e.key === 'Escape') returnHome();
       return; // keep native keyboard scrolling in the portfolio overview
-    }
-    if (current === 'works') return;
-    if(['ArrowUp','ArrowDown','PageUp','PageDown'].includes(e.key) && !['BUTTON','INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) {
-      e.preventDefault();cycle(['ArrowUp','PageUp'].includes(e.key)?-1:1);
     }
   });
   updateNav();
-  showLinkedCategory(performance.getEntriesByType('navigation')[0]?.type === 'back_forward');
+  renderRoute(performance.getEntriesByType('navigation')[0]?.type === 'back_forward');
 })();
