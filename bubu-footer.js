@@ -1,5 +1,37 @@
 (() => {
   const footer = document.querySelector('.page-footer');
+  if (!footer) return;
+
+  const brand = '03 design';
+  const email = 'threee03.design@gmail.com';
+  const resume = 'Resume_鄭梅芳.pdf';
+  const mark = `
+    <span class="footer-mark">
+      <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
+      <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
+    </span>`;
+
+  footer.innerHTML = `
+    <div class="contact-band">
+      <div class="contact-inner">
+        <a class="contact-brand" href="./index.html">${brand}</a>
+        <address>
+          <span>Mei-Fang Zheng</span>
+          <a href="mailto:${email}">${email}</a>
+        </address>
+        <div class="contact-links">
+          <a href="https://www.instagram.com/threee___03" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="./imgs2/${resume}" download="${resume}" aria-label="下載履歷（PDF）">下載履歷</a>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 ${brand}</p>
+      </div>
+    </div>
+    <div class="footer-art" aria-hidden="true">
+      <div class="footer-track">
+        <div class="footer-sequence">${mark.repeat(5)}</div>
+      </div>
+    </div>`;
+
   const track = footer.querySelector('.footer-track');
   const sequence = track.querySelector('.footer-sequence');
   const copy = sequence.cloneNode(true);

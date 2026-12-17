@@ -11,12 +11,12 @@
   <meta name="description" content="03 design 作品集，收錄 UI/UX 專案設計、網站介面設計、視覺設計與插畫繪製。" />
   <title>03 design Portfolio</title>
   <link rel="stylesheet" href="./project-page-spec.css?v=61743bb9c3" />
-  <link rel="stylesheet" href="./bubu.css?v=6134b5a751" />
+  <link rel="stylesheet" href="./bubu.css?v=f72761af22" />
   <link rel="stylesheet" href="./saint-product-marquee.css?v=449207cdb1" media="(max-width: 900px)" />
-  <link rel="stylesheet" href="./style.css?v=62e99a3070" />
-  <script src="./app.js?v=feace2f416" defer></script>
+  <link rel="stylesheet" href="./style.css?v=75caf0525e" />
+  <script src="./app.js?v=ca82351c27" defer></script>
   <script src="./portfolio-preview-motion.js?v=f0546e843d" defer></script>
-  <script src="./bubu-footer.js?v=0ed2727d6d" defer></script>
+  <script src="./bubu-footer.js" defer></script>
 </head>
 <body class="is-category-view" data-overview-only>
   <div class="app-shell">
@@ -123,10 +123,16 @@
             <div class="category-page">
               <nav class="portfolio-nav" aria-label="作品集導覽">
                 <button class="back-link" id="backToHome" type="button" aria-label="返回首頁"><img src="./apple-touch-icon.png?v=6ede09d454" width="180" height="180" alt=""></button>
-                <a href="#product" aria-label="UI/UX 專案設計" aria-current="location">UI/UX<span> 專案設計</span></a>
-                <a href="#ui" aria-label="網站介面設計">網站<span>介面設計</span></a>
-                <a href="#visual" aria-label="視覺設計">視覺<span>設計</span></a>
-                <a href="#illustration" aria-label="插畫繪製">插畫<span>繪製</span></a>
+                <button class="category-toggle" type="button" aria-expanded="false" aria-controls="categoryLinks" aria-label="展開作品分類">
+                  <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <div class="category-links" id="categoryLinks">
+                  <a href="#product" aria-current="location">UI/UX 專案設計</a>
+                  <a href="#ui">網站介面設計</a>
+                  <a href="#visual">視覺設計</a>
+                  <a href="#illustration">插畫繪製</a>
+                </div>
+                <button class="category-backdrop" type="button" tabindex="-1" aria-label="收合作品分類"></button>
               </nav>
               <section class="portfolio-category" id="product" aria-labelledby="productHeading">
                 <h1 id="productHeading" tabindex="-1">UI/UX 專案設計</h1>
@@ -505,48 +511,7 @@
     <div class="bottom-band" aria-hidden="true"></div>
   </div>
 
-              <footer class="page-footer portfolio-footer" aria-label="頁尾">
-                  <div class="contact-band">
-                    <div class="contact-inner">
-                      <strong class="contact-brand">03 design</strong>
-                      <address>
-                        <span>Mei-Fang Zheng</span>
-                        <a href="mailto:threee03.design@gmail.com">threee03.design@gmail.com</a>
-                      </address>
-                      <div class="contact-links">
-                        <a href="./imgs2/Resume_鄭梅芳.pdf" download="Resume_鄭梅芳.pdf" aria-label="下載履歷（PDF）">下載履歷</a>
-                        <a href="https://www.instagram.com/threee___03" target="_blank" rel="noopener noreferrer">Instagram</a>
-                      </div>
-                      <p class="copyright">Copyright &copy; 2026 03 design</p>
-                    </div>
-                  </div>
-                  <div class="footer-art" aria-hidden="true">
-                    <div class="footer-track">
-                      <div class="footer-sequence">
-                        <span class="footer-mark">
-                          <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
-                          <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
-                        </span>
-                        <span class="footer-mark">
-                          <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
-                          <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
-                        </span>
-                        <span class="footer-mark">
-                          <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
-                          <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
-                        </span>
-                        <span class="footer-mark">
-                          <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
-                          <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
-                        </span>
-                        <span class="footer-mark">
-                          <img class="footer-mark-art" src="./imgs2/site/footer-03.svg" alt="">
-                          <img class="footer-mark-dot" src="./imgs2/site/footer-dot.svg" alt="">
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </footer>
+              <footer class="page-footer portfolio-footer" aria-label="頁尾"></footer>
 
   <div class="modal-overlay" id="contactModal" hidden>
     <div class="contact-card" role="dialog" aria-modal="true" aria-labelledby="contactHeading" tabindex="-1">

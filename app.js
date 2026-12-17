@@ -46,6 +46,25 @@
     updateNav();
   }
   const categoryNav = document.querySelector('.portfolio-nav');
+  const menuToggle = categoryNav.querySelector('.category-toggle');
+  const menuIcon = menuToggle.querySelector('i');
+  function setCategoryMenu(open) {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? '收合作品分類' : '展開作品分類');
+    menuIcon.className = open ? 'fa-solid fa-bars-staggered' : 'fa-solid fa-bars';
+  }
+  const menuOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.addEventListener('click', () => setCategoryMenu(!menuOpen()));
+  categoryNav.querySelector('.category-backdrop').addEventListener('click', () => {
+    setCategoryMenu(false);
+    menuToggle.focus({preventScroll: true});
+  });
+  function closeOutsideMenu(event) {
+    if (menuOpen() && !categoryNav.contains(event.target)) setCategoryMenu(false);
+  }
+  document.addEventListener('click', closeOutsideMenu);
+  document.addEventListener('focusin', closeOutsideMenu);
+  window.matchMedia('(max-width: 760px)').addEventListener('change', () => setCategoryMenu(false));
   const categoryLinks = [...categoryNav.querySelectorAll('a[href^="#"]')];
   const categories = categoryLinks.map(link => document.getElementById(link.hash.slice(1)));
   let categoryFrame = 0;
@@ -78,6 +97,7 @@
   function renderRoute(restoreScroll = false, smooth = false) {
     const key = location.hash.slice(1);
     const category = categories.some(section => section.id === key);
+    if (!category && menuOpen()) setCategoryMenu(false);
     const page = overviewOnly || category || key === 'overview' ? 'works'
       : sections.includes(key) ? key : 'home';
     if (!modal.hidden) closeModal();
@@ -86,7 +106,7 @@
     scheduleCategoryUpdate();
     if (restoreScroll) return;
     if (category) {
-      document.getElementById(key + 'Heading').focus({preventScroll: true});
+      if (!menuOpen()) document.getElementById(key + 'Heading').focus({preventScroll: true});
       document.getElementById(key).scrollIntoView({block: 'start', behavior: smooth ? 'smooth' : 'auto'});
     } else {
       window.scrollTo(0, 0);
@@ -110,12 +130,16 @@
     button.addEventListener('click', () => navigate(button.dataset.go));
   });
   const portfolioLogo = categoryNav.querySelector('.back-link');
-  if (overviewOnly) {
-    portfolioLogo.setAttribute('aria-label', '回到作品集頂端');
-    portfolioLogo.addEventListener('click', () => navigate('works'));
-  } else {
-    portfolioLogo.addEventListener('click', returnHome);
-  }
+  const returnToStart = overviewOnly ? () => navigate('works') : returnHome;
+  if (overviewOnly) portfolioLogo.setAttribute('aria-label', '回到作品集頂端');
+  portfolioLogo.addEventListener('click', returnToStart);
+  document.querySelector('.portfolio-footer').addEventListener('click', event => {
+    if (!event.target.closest('.contact-brand')) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    returnToStart();
+  });
   document.querySelector('#prevButton').addEventListener('click',()=>cycle(-1));
   document.querySelector('#nextButton').addEventListener('click',()=>cycle(1));
   const track = homeCarousel.querySelector('.home-work-track');
@@ -437,7 +461,10 @@
       return;
     }
     if (current === 'works') {
-      if (!overviewOnly && e.key === 'Escape') returnHome();
+      if (e.key === 'Escape' && menuOpen()) {
+        setCategoryMenu(false);
+        menuToggle.focus();
+      } else if (!overviewOnly && e.key === 'Escape') returnHome();
       return; // keep native keyboard scrolling in the portfolio overview
     }
   });
