@@ -12,7 +12,6 @@
   const contactOpen = document.querySelector('#contactOpen');
   const contactClose = document.querySelector('#contactClose');
   const homeCarousel = document.querySelector('#homeWorkCarousel');
-  const categoryKeys = ['product', 'ui', 'visual', 'illustration'];
   const overviewOnly = document.body.hasAttribute('data-overview-only');
   let current = overviewOnly ? 'works' : 'home';
   let previousFocus = null;
@@ -46,18 +45,49 @@
     startAutoplay();
     updateNav();
   }
-  function renderRoute(restoreScroll = false) {
+  const categoryNav = document.querySelector('.portfolio-nav');
+  const categoryLinks = [...categoryNav.querySelectorAll('a[href^="#"]')];
+  const categories = categoryLinks.map(link => document.getElementById(link.hash.slice(1)));
+  let categoryFrame = 0;
+  function updateCategory() {
+    categoryFrame = 0;
+    if (current !== 'works') return;
+    const line = categoryNav.getBoundingClientRect().bottom + 16;
+    let active = 0;
+    categories.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= line) active = index;
+    });
+    categoryLinks.forEach((link, index) => {
+      if (index === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function scheduleCategoryUpdate() {
+    if (current === 'works' && !categoryFrame) categoryFrame = requestAnimationFrame(updateCategory);
+  }
+  window.addEventListener('scroll', scheduleCategoryUpdate, {passive: true});
+  window.addEventListener('resize', scheduleCategoryUpdate);
+  window.addEventListener('pageshow', scheduleCategoryUpdate);
+  categoryLinks.forEach(link => link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    renderRoute(false, !reducedMotion.matches);
+  }));
+
+  function renderRoute(restoreScroll = false, smooth = false) {
     const key = location.hash.slice(1);
-    const category = categoryKeys.includes(key);
+    const category = categories.some(section => section.id === key);
     const page = overviewOnly || category || key === 'overview' ? 'works'
       : sections.includes(key) ? key : 'home';
     if (!modal.hidden) closeModal();
     showPanel(page);
     document.title = page === 'home' ? '03 design Portfolio' : titles[page] + ' | 03 design Portfolio';
+    scheduleCategoryUpdate();
     if (restoreScroll) return;
     if (category) {
       document.getElementById(key + 'Heading').focus({preventScroll: true});
-      document.getElementById(key).scrollIntoView({block: 'start'});
+      document.getElementById(key).scrollIntoView({block: 'start', behavior: smooth ? 'smooth' : 'auto'});
     } else {
       window.scrollTo(0, 0);
       if (page === 'works') document.getElementById('productHeading').focus({preventScroll: true});
@@ -79,7 +109,13 @@
   document.querySelectorAll('[data-go]').forEach(button => {
     button.addEventListener('click', () => navigate(button.dataset.go));
   });
-  document.querySelector('.portfolio-nav .back-link').addEventListener('click', returnHome);
+  const portfolioLogo = categoryNav.querySelector('.back-link');
+  if (overviewOnly) {
+    portfolioLogo.setAttribute('aria-label', '回到作品集頂端');
+    portfolioLogo.addEventListener('click', () => navigate('works'));
+  } else {
+    portfolioLogo.addEventListener('click', returnHome);
+  }
   document.querySelector('#prevButton').addEventListener('click',()=>cycle(-1));
   document.querySelector('#nextButton').addEventListener('click',()=>cycle(1));
   const track = homeCarousel.querySelector('.home-work-track');

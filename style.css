@@ -22,21 +22,56 @@ body.is-category-view { overflow: auto; }
 .is-category-view .stage { display: block; width: 100%; max-width: none; height: auto; min-height: 0; }
 .is-category-view .view-window { overflow: visible; }
 .is-category-view .panel-category { position: static; display: block; border: 0; padding: 0; overflow: visible; transform: none; transition: none; }
-.category-page { width: 100%; max-width: none; }
-body[data-overview-only] .portfolio-nav { display: none; }
-body[data-overview-only] .portfolio-nav + .portfolio-category {
-  margin-top: 0;
-  padding-top: clamp(24px, 6vw, 48px);
-}
+.category-page { --category-bar: 80px; width: 100%; max-width: none; }
 .portfolio-nav,
 .portfolio-category {
   width: calc(100% - 2 * var(--desktop-outer));
   max-width: var(--desktop-content-width);
   margin-inline: auto;
 }
-.portfolio-nav { padding-top: 57px; padding-inline: 5.25%; }
-.portfolio-nav .back-link { min-height: 44px; font-size: 16px; }
-.portfolio-category { margin-top: 149px; scroll-margin-top: 32px; }
+.portfolio-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--category-bar);
+  background: white;
+  box-shadow: 0 1px var(--divider);
+}
+.portfolio-nav .back-link {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: auto;
+  padding: 0;
+  color: #838383;
+}
+.portfolio-nav .back-link img {
+  display: block;
+  width: clamp(44px, 5vw, 56px);
+  height: auto;
+}
+.portfolio-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.portfolio-nav a:is(:focus-visible, [aria-current]) { background: var(--ink); color: white; }
+@media (hover: hover) {
+  .portfolio-nav a:hover { background: var(--ink); color: white; }
+}
+.portfolio-category { margin-top: 48px; scroll-margin-top: calc(var(--category-bar) + 12px); }
+.portfolio-nav + .portfolio-category { scroll-margin-top: calc(var(--category-bar) + 48px); }
 .portfolio-category + .portfolio-category {
   margin-top: calc(var(--section-end-gap) / 2);
   padding-top: calc(var(--section-end-gap) / 2 - 1px);
@@ -49,13 +84,11 @@ body[data-overview-only] .portfolio-nav + .portfolio-category {
   letter-spacing: .03em;
 }
 .portfolio-category h1:focus { outline: none; }
-.sidebar-nav .nav-link,
-.portfolio-nav .back-link {
+.sidebar-nav .nav-link {
   border-radius: 999px;
   transition: background-color .2s ease, box-shadow .2s ease;
 }
-.sidebar-nav .nav-link:is(:hover, :focus-visible),
-.portfolio-nav .back-link:is(:hover, :focus-visible) {
+.sidebar-nav .nav-link:is(:hover, :focus-visible) {
   background-color: var(--ink);
   color: #fff;
   box-shadow: 0 0 0 5px var(--ink);
@@ -484,20 +517,11 @@ body[data-overview-only] .portfolio-nav + .portfolio-category {
 .portfolio-footer { margin-top: 120px; }
 .portfolio-footer .copyright { font: inherit; letter-spacing: inherit; }
 @media (width > 760px) {
-  .portfolio-nav {
-    display: flex;
-    align-items: flex-start;
-    height: var(--desktop-content-top);
-    padding-top: var(--desktop-nav-top);
-  }
-  .portfolio-nav .back-link { min-height: 50px; }
-  .portfolio-nav + .portfolio-category { margin-top: 0; }
   .portfolio-projects { gap: var(--graphic-gallery-gap); }
 }
 @media (width > 900px) {
   .portfolio-nav,
   .portfolio-category { max-width: calc(2 * 582px + var(--graphic-gallery-gap)); }
-  .portfolio-nav { padding-inline: 0; }
   .portfolio-category h1 { margin-inline: 0; }
 
   .portfolio-category .portfolio-projects,
@@ -602,7 +626,19 @@ body[data-overview-only] .portfolio-nav + .portfolio-category {
   .portfolio-preview { width: max(100%, 330px); aspect-ratio: 330 / 390; }
   .portfolio-nav,
   .portfolio-category { width: calc(100% - 60px); }
-  .portfolio-nav { padding: 24px 0 0; }
+  .category-page { --category-bar: 64px; }
+  .portfolio-nav {
+    width: 100%;
+    padding-inline: 8px;
+    gap: 2px;
+    overflow-x: auto;
+  }
+  .portfolio-nav a {
+    flex: 0 0 auto;
+    font-size: 13px;
+    padding-inline: clamp(7px, 2vw, 12px);
+  }
+  .portfolio-nav a span { display: none; }
   .portfolio-category { margin-top: 48px; }
   .portfolio-category + .portfolio-category { margin-top: 48px; padding-top: 47px; }
   .portfolio-category h1 {
