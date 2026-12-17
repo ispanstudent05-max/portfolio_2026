@@ -17,6 +17,9 @@
   logo.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') ringBell();
   });
+  if (logo.matches('button')) {
+    logo.addEventListener('click', () => ringBell());
+  }
   motion.addEventListener('change', () => {
     if (!motion.matches) bellAnimation?.cancel();
   });

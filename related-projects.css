@@ -8,8 +8,6 @@
 @media (max-width: 760px) {
   .related-pair {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 540px;
-    margin-inline: auto;
   }
 }
 .related-card {

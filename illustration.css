@@ -670,7 +670,6 @@
 
 @media (max-width: 680px) {
   .bubu-project-content.spring-project {
-    --outer: 30px;
     --graphic-gallery-gap: 20px;
     --yf-card-radius: 10px;
   }

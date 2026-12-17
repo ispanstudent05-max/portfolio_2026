@@ -1,7 +1,3 @@
-.architecture-project header {
-  padding-block: 48px clamp(24px, 9.45vw, 136px);
-}
-
 .architecture-hero img {
   position: absolute;
   top: -16.37%;
@@ -66,7 +62,6 @@
 }
 
 @media (max-width: 680px) {
-  .architecture-project header { padding-block: 0 24px; }
 
   .architecture-gallery {
     grid-template-columns: minmax(0, 1fr);

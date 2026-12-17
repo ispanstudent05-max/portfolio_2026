@@ -1,38 +1,72 @@
 (() => {
-  const stories = [...document.querySelectorAll('.daymate-feature-story')].map(story => {
-    const panel = story.querySelector('.daymate-feature-panel');
-    const screens = [...story.querySelector('.daymate-feature-screen .daymate-feature-track').children];
-    const descriptions = [...story.querySelectorAll('.daymate-feature-step')];
-    story.style.setProperty('--feature-steps', screens.length - 1);
-    story.classList.add('is-scroll-driven');
-    return {story, panel, screens, descriptions, current: 0};
-  });
-  let frame;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function render() {
-    frame = undefined;
-    for (const state of stories) {
-      const {story, panel, screens, descriptions, current} = state;
-      const top = parseFloat(getComputedStyle(panel).top);
-      const stepDistance = parseFloat(getComputedStyle(story).getPropertyValue('--feature-step-distance'));
-      const position = Math.round((top - story.getBoundingClientRect().top) / stepDistance - 1);
-      const active = Math.max(0, Math.min(screens.length - 1, position));
-      if (active === current) continue;
+  document.querySelectorAll('.daymate-feature-story').forEach(story => {
+    const screens = story.querySelector('.daymate-feature-screen .daymate-feature-track').children;
+    const steps = story.querySelectorAll('.daymate-feature-step');
+    const pagination = document.createElement('div');
+    pagination.className = 'feature-pagination';
+    pagination.setAttribute('role', 'group');
+    pagination.setAttribute('aria-labelledby', story.getAttribute('aria-labelledby'));
+    const status = document.createElement('span');
+    status.className = 'sr-only';
+    status.setAttribute('aria-live', 'polite');
+    let current = 0;
+    let visible = false;
+    let timer;
+    let pause;
 
-      for (const items of [screens, descriptions]) {
+    const dots = Array.from(steps, (step, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      const title = step.querySelector('h3').textContent;
+      dot.setAttribute('aria-label', `第 ${index + 1} 張，${title}`);
+      if (!index) dot.setAttribute('aria-current', 'step');
+      dot.addEventListener('click', () => {
+        show(index);
+        status.textContent = title;
+      });
+      pagination.append(dot);
+      return dot;
+    });
+    pagination.append(status);
+    story.querySelector('.daymate-feature-copy').append(pagination);
+
+    function show(index) {
+      if (index === current) return;
+      for (const items of [screens, steps]) {
         items[current].setAttribute('aria-hidden', 'true');
-        items[active].removeAttribute('aria-hidden');
+        items[index].removeAttribute('aria-hidden');
       }
-      state.current = active;
+      dots[current].removeAttribute('aria-current');
+      dots[index].setAttribute('aria-current', 'step');
+      current = index;
     }
-  }
 
-  function schedule() {
-    if (frame === undefined) frame = requestAnimationFrame(render);
-  }
+    function update() {
+      clearInterval(timer);
+      if (visible && !document.hidden && !reducedMotion.matches && !pause) {
+        timer = setInterval(() => show((current + 1) % steps.length), 1500);
+      }
+    }
 
-  window.addEventListener('scroll', schedule, {passive: true});
-  window.addEventListener('resize', schedule);
-  window.addEventListener('pageshow', schedule);
-  schedule();
+    story.addEventListener('click', () => {
+      clearTimeout(pause);
+      pause = setTimeout(() => {
+        pause = null;
+        update();
+      }, 10000);
+      update();
+    });
+    reducedMotion.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+    new IntersectionObserver(entries => {
+      visible = entries.at(-1).intersectionRatio >= 1 / 3;
+      if (!visible) {
+        clearTimeout(pause);
+        pause = null;
+      }
+      update();
+    }, {threshold: 1 / 3}).observe(story);
+  });
 })();

@@ -1,7 +1,3 @@
-.collection-project header {
-  padding-block: 48px clamp(24px, 9.45vw, 136px);
-}
-
 .collection-work .yf-intro {
   grid-template-columns: minmax(0, 592px) minmax(max-content, 202px);
   margin-top: 0;
@@ -59,7 +55,6 @@
 }
 
 @media (max-width: 680px) {
-  .collection-project header { padding-block: 0 24px; }
   .collection-work .yf-intro { grid-template-columns: minmax(0, 1fr); }
   .collection-row { grid-template-columns: minmax(0, 1fr); }
 }

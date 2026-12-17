@@ -8,7 +8,7 @@
   height: 50px;
   display: flex;
   align-items: center;
-  padding-inline: var(--inset);
+  padding-inline: 0;
 }
 .yf-nav a { text-decoration: none; }
 .yf-nav a:is(:hover, :focus-visible) { border-radius: 999px; background-color: var(--ink); color: white; }
@@ -29,7 +29,7 @@
   column-gap: 32px;
   row-gap: 16px;
   margin-block: clamp(48px, 7.64vw, 110px) clamp(36px, 5.76vw, 83px);
-  padding-inline: var(--inset);
+  padding-inline: 0;
 }
 .yf-intro h1 {
   grid-column: 1 / -1;
@@ -198,7 +198,6 @@
 
 @media (max-width: 680px) {
   .bubu-project-content.yf-project:not(.spring-project) {
-    --outer: 30px;
     --graphic-gallery-gap: 20px;
     --yf-card-radius: 10px;
   }
@@ -224,7 +223,7 @@
   }
   .yf-stage.plant-stamps { background: var(--off-white); }
 
-  .yf-intro { grid-template-columns: 1fr; padding-inline: var(--mobile-min-inset); }
+  .yf-intro { grid-template-columns: 1fr; padding-inline: 0; }
   .yf-detail-group {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;

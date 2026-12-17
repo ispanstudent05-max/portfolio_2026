@@ -1,7 +1,3 @@
-.plant-project header {
-  padding-block: 48px clamp(24px, 9.45vw, 136px);
-}
-
 .plant-hero img {
   display: block;
   width: 100%;
@@ -71,7 +67,6 @@
 }
 
 @media (max-width: 680px) {
-  .plant-project header { padding-block: 0 24px; }
   .plant-gallery {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "stand" "art" "stamps";

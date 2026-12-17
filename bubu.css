@@ -83,7 +83,6 @@ img { display: block; }
 a { color: inherit; text-underline-offset: 4px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid #47713b; outline-offset: 4px; }
-.wrap { width: min(var(--content-width), calc(100% - 2 * var(--outer))); margin-inline: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: fixed; top: 8px; left: 8px; transform: translateY(-160%); background: #fff; padding: 12px; z-index: 21; }
 .skip-link:focus { transform: none; }
@@ -157,9 +156,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   translate: calc(-1 * var(--direction) * var(--case-link-shift));
 }
 
-.intro { display: grid; grid-template-columns: minmax(0, 663fr) minmax(0, 539fr); gap: clamp(26px, 5.35vw, 77px); padding-left: calc(var(--inset) + 1px); margin: 122px 0 125px; align-items: end; }
+.intro { display: grid; grid-template-columns: minmax(0, 663fr) minmax(0, 539fr); gap: clamp(26px, 5.35vw, 77px); margin: 122px 0 125px; align-items: end; }
 .intro-copy { align-self: start; }
 .identity { display: flex; align-items: center; gap: 26px; margin-bottom: 29px; }
+:where(.identity) > button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  transform-origin: center bottom;
+  touch-action: manipulation;
+}
 .bubu-logo-area { flex: none; }
 .bubu-logo { display: block; width: 74px; height: 55px; object-fit: contain; }
 @media (prefers-reduced-motion: no-preference) {
@@ -415,14 +422,14 @@ h2 { margin: 0 0 16px; font-size: var(--section-title-size); line-height: var(--
 }
 
 .desktop-design { margin-top: 120px; }
-.desktop-copy { margin-left: var(--inset); max-width: 447px; color: var(--ink); }
+.desktop-copy { max-width: 447px; color: var(--ink); }
 .desktop-copy p { margin: 0; font-size: var(--body-size); line-height: 30px; letter-spacing: var(--body-tracking); }
 .desktop-copy p + p { margin-top: 10px; }
-.desktop-demo { position: relative; margin: 58px calc(var(--inset) - 1px) 0; overflow: hidden; border-radius: 20px; }
+.desktop-demo { position: relative; margin: 58px 0 0; overflow: hidden; border-radius: 20px; }
 .desktop-demo > video { display: block; width: 100%; height: auto; aspect-ratio: 1212 / 581; object-fit: cover; transform: scale(1.01); }
 .desktop-demo-open { display: none; position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .desktop-demo-open:focus-visible { outline-offset: -5px; }
-.case-actions { margin: 85px calc(var(--inset) - 1px) 0; padding-bottom: 10px; display: flex; flex-wrap: wrap; gap: clamp(16px, 5.42vw, 78px); }
+.case-actions { margin: 85px 0 0; padding-bottom: 10px; display: flex; flex-wrap: wrap; gap: clamp(16px, 5.42vw, 78px); }
 /* Extend the straight sides while keeping both rounded ends at their original size. */
 .case-actions-stacked.case-actions {
   flex-direction: column;
@@ -501,7 +508,7 @@ h2 { margin: 0 0 16px; font-size: var(--section-title-size); line-height: var(--
 }
 .related-projects { margin-top: 209px; border-top: 1px solid var(--divider); padding-top: 46px; }
 .desktop-design + .related-projects { margin-top: var(--section-end-gap); }
-.related-projects h2 { margin: 0 var(--inset) 47px; color: var(--heading); font: var(--related-title); letter-spacing: var(--related-title-tracking); }
+.related-projects h2 { margin: 0 0 47px; color: var(--heading); font: var(--related-title); letter-spacing: var(--related-title-tracking); }
 .bubu-project-page { overscroll-behavior-y: none; }
 .bubu-project-page body {
   display: flex;
@@ -522,20 +529,13 @@ h2 { margin: 0 0 16px; font-size: var(--section-title-size); line-height: var(--
   align-items: end;
   row-gap: 24px;
   margin: auto;
-  max-width: 1440px;
-  padding: 55px clamp(24px, 7.6389vw, 110px) 56px;
+  padding-block: 55px 56px;
   font-size: 14px;
   font-weight: 400;
   line-height: 25px;
   letter-spacing: .03em;
 }
 .contact-brand { grid-area: brand; font-size: 16px; font-weight: 900; }
-@media (width > 900px) {
-  .contact-inner {
-    width: min(var(--content-width), calc(100% - 2 * var(--outer)));
-    padding-inline: 0;
-  }
-}
 .contact-inner address { grid-area: address; display: grid; gap: 8px; font-style: normal; }
 .contact-links {
   grid-area: links;
@@ -652,7 +652,9 @@ html:has(.reminder-gallery[open]) { overflow: hidden; }
 .reminder-gallery::backdrop { background: rgb(34 34 34 / 55%); }
 .desktop-video-dialog {
   width: min(1244px, calc(100% - 32px), calc((100dvh - 146px) * 1212 / 581 + 32px));
-  height: auto;
+  height: fit-content;
+  margin: auto;
+  overflow-y: auto;
   max-height: calc(100dvh - 32px);
   padding: 8px 16px 20px;
 }
@@ -929,50 +931,47 @@ html:has(.reminder-gallery[open]) { overflow: hidden; }
   .floating-art .toast { width: max-content; max-width: 100%; gap: 8px; padding: 6px 14px; font-size: 11px; }
   .toast img { width: 18px; }
 }
-@media (max-width: 760px), (pointer: coarse) {
-  .page-nav a {
-    min-height: 45px;
-    align-items: center;
-  }
-  /* Keep the back arrow at least 16px from the screen edge. */
-  .page-nav .project-back {
-    --edge-margin: max(calc(-1 * var(--nav-padding)),
-                       calc(16px + var(--case-link-shift) - var(--outer) - var(--inset)));
-    margin-inline-start: var(--edge-margin);
-  }
-  .page-nav .project-overview {
-    isolation: isolate;
-  }
-  .page-nav .project-overview::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset-inline: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    height: var(--case-height);
-    border-radius: 999px;
-    transition: background-color var(--case-link-motion);
-  }
-  .page-nav .project-overview:is(:hover, :focus-visible) {
-    background-color: transparent;
-  }
-  .page-nav .project-overview:is(:hover, :focus-visible)::before {
-    background-color: var(--ink);
-  }
+.page-nav a {
+  min-height: 44px;
+  align-items: center;
 }
-@media (max-width: 680px) {
-  .intro { grid-template-columns: 1fr; gap: 28px; padding: 0 var(--inset); margin: 42px 0 40px; }
+.page-nav .project-back {
+  --nav-padding: min(16px, var(--page-gutter) - var(--case-link-shift));
+}
+.page-nav .project-overview {
+  isolation: isolate;
+}
+.page-nav .project-overview::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: var(--case-height);
+  border-radius: 999px;
+  transition: background-color var(--case-link-motion);
+}
+.page-nav .project-overview:is(:hover, :focus-visible) {
+  background-color: transparent;
+}
+.page-nav .project-overview:is(:hover, :focus-visible)::before {
+  background-color: var(--ink);
+}
+@media (max-width: 760px) {
+  .intro { grid-template-columns: 1fr; gap: 28px; margin: 42px 0 40px; }
   .identity { gap: 18px; margin-bottom: 20px; }
   .bubu-logo { width: 60px; height: auto; }
   .intro-meta { margin-top: 24px; gap: 16px; }
   dl div { gap: 12px; }
   .hero-image { margin-bottom: 0; }
+}
+@media (max-width: 680px) {
   .showcase-viewport::before { background-size: cover; }
   .showcase-viewport { --preview-width: 20cqw; --preview-gap: 4cqw; --center-offset: 5cqw; aspect-ratio: 1; }
   .showcase-device { width: 34%; height: 70%; }
   .feature-card { display: flex; flex-direction: column; align-items: stretch; padding: 28px 20px; }
-  .feature-card, .feature-composition { padding-inline: max(20px, var(--mobile-min-inset)); }
+  .feature-card, .feature-composition { padding-inline: 20px; }
   .feature-phone { align-self: center; }
   .feature-card-copy { z-index: 1; }
   :is(.space-composition, .reminder-composition) .composition-callout { display: none; }
@@ -991,8 +990,7 @@ html:has(.reminder-gallery[open]) { overflow: hidden; }
     z-index: 1;
   }
   .desktop-design { margin-top: 62px; }
-  .desktop-copy { margin-inline: var(--inset); }
-  .desktop-demo { margin: 26px var(--mobile-min-inset) 0; }
+  .desktop-demo { margin: 26px 0 0; }
   .desktop-demo-open { display: block; }
   .case-actions { margin: 26px 0 0; padding-bottom: 0; gap: 10px; }
   .related-projects { margin-top: 62px; padding-top: 24px; }
