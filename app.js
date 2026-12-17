@@ -182,7 +182,7 @@
     const card = cards[index];
     const thumbnail = card.querySelector('img').src;
     const source = thumbnail.replace('/05-310x240px/', '/06-1080x600px/')
-      .replace(/-310x240\.png$/, '-1080x600.png');
+      .replace(/-310x240\.webp$/, '-1080x600.webp');
     const request = ++backdropRequest;
     const image = new Image();
     image.src = source;

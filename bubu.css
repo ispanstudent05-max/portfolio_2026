@@ -295,7 +295,7 @@ dd a:is(:hover, :focus-visible) {
   inset: 0;
   pointer-events: none;
   opacity: .6;
-  background-image: url('./imgs2/1-專案設計/1-補補/網頁版背景-2.png');
+  background-image: url('./imgs2/1-專案設計/1-補補/網頁版背景-2.webp');
   background-repeat: no-repeat;
   background-size: 138.593% auto;
   background-position: 42.61% 42.41%;
@@ -338,7 +338,7 @@ dd a:is(:hover, :focus-visible) {
   bottom: -7.857%;
   width: 241.667%;
   height: 33.571%;
-  background: url('./imgs2/1-專案設計/1-補補/6-other/手機貼地陰影.png') left bottom / 149.48% 346.92% no-repeat;
+  background: url('./imgs2/1-專案設計/1-補補/6-other/手機貼地陰影.webp') left bottom / 149.48% 346.92% no-repeat;
 }
 .feature-reverse .feature-phone::before {
   left: -12.3188%;
@@ -502,108 +502,6 @@ h2 { margin: 0 0 16px; font-size: var(--section-title-size); line-height: var(--
 .related-projects { margin-top: 209px; border-top: 1px solid var(--divider); padding-top: 46px; }
 .desktop-design + .related-projects { margin-top: var(--section-end-gap); }
 .related-projects h2 { margin: 0 var(--inset) 47px; color: var(--heading); font: var(--related-title); letter-spacing: var(--related-title-tracking); }
-.related-card { display: block; overflow: hidden; border-radius: var(--radius); }
-:is(.daymate-preview, .bubu-preview) {
-  position: relative;
-  container-type: inline-size;
-  aspect-ratio: 1350 / 300;
-  background: #fffcf4;
-  text-decoration: none;
-}
-.daymate-preview-logo {
-  position: absolute;
-  left: 25.185185%;
-  top: 36%;
-  width: 6.222222%;
-  aspect-ratio: 1;
-}
-.daymate-preview-logo img { position: absolute; height: auto; }
-.daymate-preview-base { inset: 0; width: 100%; }
-.daymate-preview-mark { left: 18.9084%; top: 19.8607%; width: 49.1362%; }
-.daymate-preview-bell { left: 50%; top: 41.6667%; width: 32.3589%; transform-origin: 50% 10%; }
-.daymate-preview-copy {
-  position: absolute;
-  left: 33.925926%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16%;
-  overflow: hidden;
-}
-.daymate-preview-copy span { display: block; white-space: nowrap; letter-spacing: .03em; }
-.daymate-preview-title { color: #2a4133; font-size: 1.777778cqw; font-weight: 700; line-height: 3.111111cqw; }
-.daymate-preview-tagline { color: #344c3d; font-size: 1.185185cqw; font-weight: 500; line-height: 1.777778cqw; }
-.daymate-preview-phone {
-  position: absolute;
-  left: 55.481481%;
-  top: 19.666667%;
-  width: 19.333333%;
-  height: auto;
-}
-.daymate-preview-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.444444cqw;
-  z-index: 1;
-  pointer-events: none;
-  background: color-mix(in srgb, var(--ink) 90%, transparent);
-  color: #fff;
-  text-align: center;
-  font-weight: 700;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-.daymate-preview-overlay span {
-  white-space: nowrap;
-}
-.daymate-preview-overlay span:first-child {
-  font-size: 3.555556cqw;
-  line-height: 3.629630cqw;
-  letter-spacing: .03em;
-}
-.daymate-preview-overlay span:last-child {
-  font-size: 1.777778cqw;
-  line-height: 3.407407cqw;
-  letter-spacing: .05em;
-}
-:is(.daymate-preview, .bubu-preview):focus-visible .daymate-preview-overlay { opacity: 1; }
-@media (hover: hover) {
-  :is(.daymate-preview, .bubu-preview):hover .daymate-preview-overlay { opacity: 1; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .daymate-preview-logo { animation: daymate-logo 5s infinite; }
-  .daymate-preview-bell { animation: daymate-bell 5s infinite; }
-  .daymate-preview-copy span { animation: daymate-copy 5s infinite; }
-  .daymate-preview .daymate-preview-phone { animation: daymate-phone 5s infinite; }
-}
-@keyframes daymate-logo {
-  0% { opacity: 0; }
-  4%, 93% { opacity: 1; }
-  0%, 20% { left: 43.777778%; top: 22%; width: 12.444444%; }
-  27% { left: 46.888889%; top: 36%; width: 6.222222%; }
-  36%, 100% { left: 25.185185%; top: 36%; width: 6.222222%; }
-  100% { opacity: 0; }
-}
-@keyframes daymate-bell {
-  0%, 4%, 20%, 100% { transform: none; }
-  7.4% { transform: rotate(18deg); }
-  11.8% { transform: rotate(-20deg); }
-  16% { transform: rotate(12deg); }
-}
-@keyframes daymate-copy {
-  0%, 35% { transform: translateX(-100%); opacity: 0; }
-  46%, 93% { transform: none; opacity: 1; }
-  100% { transform: none; opacity: 0; }
-}
-@keyframes daymate-phone {
-  0%, 34% { transform: translateY(calc(17.851852cqw + 4px)); opacity: 0; }
-  49%, 100% { transform: none; }
-  38%, 93% { opacity: 1; }
-  100% { opacity: 0; }
-}
 .bubu-project-page { overscroll-behavior-y: none; }
 .bubu-project-page body {
   display: flex;
@@ -719,7 +617,7 @@ h2 { margin: 0 0 16px; font-size: var(--section-title-size); line-height: var(--
   z-index: -1;
   pointer-events: none;
   opacity: .7;
-  background: url('./imgs2/1-專案設計/1-補補/6-other/延後提醒與空間管理背景.png') -11.4815cqw var(--composition-background-y) / 118% max(157.2511cqw, calc(100% - var(--composition-background-y))) no-repeat;
+  background: url('./imgs2/1-專案設計/1-補補/6-other/延後提醒與空間管理背景.webp') -11.4815cqw var(--composition-background-y) / 118% max(157.2511cqw, calc(100% - var(--composition-background-y))) no-repeat;
 }
 .reminder-composition { --composition-background-y: -29.0370cqw; }
 .space-composition { --composition-background-y: -1.5556cqw; }

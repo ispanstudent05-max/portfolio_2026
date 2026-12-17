@@ -10,8 +10,10 @@
   <meta name="description" content="補補 Bubu 補貨管理工具的專案研究。">
   <title>補補 Bubu 專案研究 - 03 design Portfolio</title>
   <link rel="stylesheet" href="./project-page-spec.css?v=61743bb9c3">
-  <link rel="stylesheet" href="./bubu.css?v=f72761af22">
+  <link rel="stylesheet" href="./bubu.css?v=7fa4196862">
   <link rel="stylesheet" href="./bubu-case-study.css?v=78df7dfefa">
+  <link rel="stylesheet" href="./related-projects.css?v=45da5a35d9">
+  <script src="./related-projects.js?v=aacd460de9" defer></script>
   <script src="./scroll-reveal.js?v=88dd3032de" defer></script>
   <script src="./study-findings.js?v=8bbc5e7c87" defer></script>
   <script src="./reminder-gallery.js?v=b2f38f4027" defer></script>
@@ -56,7 +58,7 @@
         <a class="case-link" href="./bubu.html"><span>專案展示</span><i class="case-link-arrow" aria-hidden="true"></i></a>
       </div>
     </header>
-    <img data-scroll-reveal class="study-cover" src="./imgs2/1-專案設計/1-補補/0-主視覺/補補主視覺-2-1350x703.png" alt="補補手機與網頁版操作介面主視覺" width="1350" height="703">
+    <img data-scroll-reveal class="study-cover" src="./imgs2/1-專案設計/1-補補/0-主視覺/補補主視覺-2-1350x703.webp" alt="補補手機與網頁版操作介面主視覺" width="1350" height="703">
     <section class="study-background" aria-labelledby="background-title">
       <h2 id="background-title">專案背景</h2>
       <p>生活中，你是否曾經洗澡時才發現洗髮精用完了，或到了賣場，卻想不起來原本要買什麼？</p>
@@ -90,21 +92,21 @@
           <p><span>痛點</span>用品快用完，才發現需要補充</p>
           <p><span>解法</span>依補貨紀錄，預估補貨時間</p>
           <div class="study-pain-images">
-            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-1-1.png" alt="補貨提醒與預計補貨日" loading="lazy">
-            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-1-2.png" alt="補貨紀錄" loading="lazy">
+            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-1-1.webp" alt="補貨提醒與預計補貨日" loading="lazy">
+            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-1-2.webp" alt="補貨紀錄" loading="lazy">
           </div>
         </article>
         <article class="study-pain">
           <p><span>痛點</span>發現需補貨，延後買時卻忘記</p>
           <p><span>解法</span>加入購買清單，保留待買需求</p>
-          <div class="study-pain-images"><img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-2.png" alt="將用品加入購買清單的操作介面" loading="lazy"></div>
+          <div class="study-pain-images"><img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-2.webp" alt="將用品加入購買清單的操作介面" loading="lazy"></div>
         </article>
         <article class="study-pain">
           <p><span>痛點</span>交代購買後，不確定購買進度</p>
           <p><span>解法</span>認領與接手，掌握購買進度</p>
           <div class="study-pain-images">
-            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-3-1.png" alt="共享清單的認領操作" loading="lazy">
-            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-3-2.png" alt="共享清單的認領狀態" loading="lazy">
+            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-3-1.webp" alt="共享清單的認領操作" loading="lazy">
+            <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-3-2.webp" alt="共享清單的認領狀態" loading="lazy">
           </div>
         </article>
       </div>
@@ -120,7 +122,7 @@
         <article class="study-comparison">
           <figure><figcaption>Before</figcaption>
             <button class="study-comparison-image study-comparison-open" data-scroll-reveal data-gallery-start="0" type="button" aria-haspopup="dialog" aria-controls="study-comparison-gallery" aria-label="放大查看新增空間入口調整前">
-              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-1.png" alt="新增空間入口調整前" width="780" height="1688" loading="lazy">
+              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-1.webp" alt="新增空間入口調整前" width="780" height="1688" loading="lazy">
               <span class="study-comparison-outline" style="--outline-inset: 40.625% 2.390% 48.897% 2.789%" aria-hidden="true"></span>
               <span class="study-comparison-outline" style="--outline-inset: 5.699% 57.769% 85.478% 1.195%" aria-hidden="true"></span>
             </button>
@@ -128,7 +130,7 @@
           <div class="study-comparison-copy"><strong>5<span class="study-comparison-separator">/</span>7</strong> 位<p class="study-comparison-finding">找不到新增空間入口</p><h3>設計調整</h3><p>調整導覽列整合首頁與我的用品，調整空間切換入口及「＋」快捷選單，讓主要操作更集中。</p></div>
           <figure><figcaption>After</figcaption>
             <button class="study-comparison-image study-comparison-open" data-scroll-reveal data-gallery-start="1" type="button" aria-haspopup="dialog" aria-controls="study-comparison-gallery" aria-label="放大查看新增空間入口調整後">
-              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-2.png" alt="新增空間入口調整後" width="780" height="1688" loading="lazy">
+              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-2.webp" alt="新增空間入口調整後" width="780" height="1688" loading="lazy">
               <span class="study-comparison-outline" style="--outline-inset: 70.772% 1.195% 1.654% 36.255%" aria-hidden="true"></span>
             </button>
           </figure>
@@ -136,14 +138,14 @@
         <article class="study-comparison">
           <figure><figcaption>Before</figcaption>
             <button class="study-comparison-image study-comparison-open" data-scroll-reveal data-gallery-start="2" type="button" aria-haspopup="dialog" aria-controls="study-comparison-gallery" aria-label="放大查看補貨流程調整前">
-              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-1.png" alt="補貨流程調整前" width="780" height="1688" loading="lazy">
+              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-1.webp" alt="補貨流程調整前" width="780" height="1688" loading="lazy">
               <span class="study-comparison-outline" style="--outline-inset: 63.971% 6.773% 15.257% 6.375%" aria-hidden="true"></span>
             </button>
           </figure>
           <div class="study-comparison-copy"><strong>2<span class="study-comparison-separator">/</span>7</strong> 位<p class="study-comparison-finding">難以估算下次補貨時間</p><h3>設計調整</h3><p>調整補貨方式改以記錄實際補貨為起點，只需填寫用品、數量與日期。</p></div>
           <figure><figcaption>After</figcaption>
             <button class="study-comparison-image study-comparison-open" data-scroll-reveal data-gallery-start="3" type="button" aria-haspopup="dialog" aria-controls="study-comparison-gallery" aria-label="放大查看補貨流程調整後">
-              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-3.png" alt="補貨流程調整後" width="780" height="1688" loading="lazy">
+              <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-3.webp" alt="補貨流程調整後" width="780" height="1688" loading="lazy">
               <span class="study-comparison-outline" style="--outline-inset: 81.618% 2.390% 2.206% 2.390%" aria-hidden="true"></span>
               <span class="study-comparison-outline" style="--outline-inset: 14.522% 2.390% 50.919% 2.390%" aria-hidden="true"></span>
             </button>
@@ -170,24 +172,8 @@
         <a class="case-link" href="https://home-restock-app.vercel.app/inventory" target="_blank" rel="noopener noreferrer"><span>體驗補補</span><i class="case-link-arrow" aria-hidden="true"></i></a>
       </div>
     </section>
-    <section class="related-projects" aria-labelledby="related-title">
+    <section class="related-projects" data-related-project="bubu" aria-labelledby="related-title">
       <h2 id="related-title">其他作品</h2>
-      <a data-scroll-reveal class="related-card daymate-preview" href="./daymate.html">
-        <span class="daymate-preview-logo" aria-hidden="true">
-          <img class="daymate-preview-base" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/logo-base.svg" alt="">
-          <img class="daymate-preview-mark" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/logo-mark.svg" alt="">
-          <img class="daymate-preview-bell" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/bell.svg" alt="">
-        </span>
-        <span class="daymate-preview-copy">
-          <span class="daymate-preview-title">Daymate</span>
-          <span class="daymate-preview-tagline">生活待辦與行程提醒</span>
-        </span>
-        <img class="daymate-preview-phone" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/phone.png" alt="" width="830" height="1686">
-        <span class="daymate-preview-overlay" aria-hidden="true">
-          <span>Daymate</span>
-          <span>生活待辦與行程提醒</span>
-        </span>
-      </a>
     </section>
   </main>
   </div>
@@ -200,20 +186,20 @@
       </header>
       <div class="reminder-gallery-stage">
         <div class="study-comparison-image" data-gallery-slide data-gallery-title="新增空間入口調整前">
-          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-1.png" alt="新增空間入口調整前" width="780" height="1688" loading="lazy">
+          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-1.webp" alt="新增空間入口調整前" width="780" height="1688" loading="lazy">
           <span class="study-comparison-outline" style="--outline-inset: 40.625% 2.390% 48.897% 2.789%" aria-hidden="true"></span>
           <span class="study-comparison-outline" style="--outline-inset: 5.699% 57.769% 85.478% 1.195%" aria-hidden="true"></span>
         </div>
         <div class="study-comparison-image" data-gallery-slide data-gallery-title="新增空間入口調整後" hidden>
-          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-2.png" alt="新增空間入口調整後" width="780" height="1688" loading="lazy">
+          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-新增空間-2.webp" alt="新增空間入口調整後" width="780" height="1688" loading="lazy">
           <span class="study-comparison-outline" style="--outline-inset: 70.772% 1.195% 1.654% 36.255%" aria-hidden="true"></span>
         </div>
         <div class="study-comparison-image" data-gallery-slide data-gallery-title="補貨流程調整前" hidden>
-          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-1.png" alt="補貨流程調整前" width="780" height="1688" loading="lazy">
+          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-1.webp" alt="補貨流程調整前" width="780" height="1688" loading="lazy">
           <span class="study-comparison-outline" style="--outline-inset: 63.971% 6.773% 15.257% 6.375%" aria-hidden="true"></span>
         </div>
         <div class="study-comparison-image" data-gallery-slide data-gallery-title="補貨流程調整後" hidden>
-          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-3.png" alt="補貨流程調整後" width="780" height="1688" loading="lazy">
+          <img src="./imgs2/1-專案設計/1-補補/5-迭代/迭代-補貨-3.webp" alt="補貨流程調整後" width="780" height="1688" loading="lazy">
           <span class="study-comparison-outline" style="--outline-inset: 81.618% 2.390% 2.206% 2.390%" aria-hidden="true"></span>
           <span class="study-comparison-outline" style="--outline-inset: 14.522% 2.390% 50.919% 2.390%" aria-hidden="true"></span>
         </div>

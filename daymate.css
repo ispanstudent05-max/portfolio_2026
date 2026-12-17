@@ -50,7 +50,7 @@
   background: #ffe699;
   background-image:
     linear-gradient(rgb(255 230 153 / 20%), rgb(255 230 153 / 20%)),
-    url('./imgs2/1-專案設計/2-Daymate/3-次要功能/其他功能背景.png');
+    url('./imgs2/1-專案設計/2-Daymate/3-次要功能/其他功能背景.webp');
   background-position: center;
   background-size: cover;
   padding: clamp(24px, 5.26vw, 71px) 0;
@@ -251,105 +251,6 @@
 
 @media (max-width: 680px) {
   .daymate-carousel-track { --screen-width: min(34%, 134px); }
-}
-
-.daymate-project .bubu-preview {
-  --bubu-preview-duration: 7.45s;
-  background: #eef5ec;
-}
-.bubu-preview-logo {
-  position: absolute;
-  left: 28.444444%;
-  top: 50%;
-  width: 6.962963%;
-  height: auto;
-  transform: translate(-50%, -50%);
-  transform-origin: center bottom;
-}
-.bubu-preview .daymate-preview-copy { width: 22%; }
-.bubu-preview-ball {
-  display: none;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 7.407407cqw;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #4f915c;
-  opacity: 0;
-  visibility: hidden;
-  translate: -50% -50%;
-  transform-origin: center;
-}
-.bubu-preview-ball-left {
-  --direction: -1;
-}
-.bubu-preview-ball-right {
-  --direction: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .bubu-preview-ball {
-    display: block;
-    animation:
-      bubu-preview-travel var(--bubu-preview-duration) linear infinite,
-      bubu-preview-hop var(--bubu-preview-duration) linear infinite;
-  }
-  .bubu-preview-logo { animation: bubu-preview-arrive var(--bubu-preview-duration) ease-in-out infinite; }
-  .bubu-preview .daymate-preview-copy span { animation: bubu-preview-copy var(--bubu-preview-duration) infinite; }
-  .bubu-preview .daymate-preview-phone { animation: bubu-preview-phone var(--bubu-preview-duration) infinite; }
-}
-@keyframes bubu-preview-travel {
-  from {
-    left: calc(50% + var(--direction) * 57cqw);
-    visibility: hidden;
-    opacity: 0;
-    animation-timing-function: step-end;
-  }
-  1% { left: calc(50% + var(--direction) * 55.0331cqw); visibility: visible; opacity: 1; }
-  26.8456% { left: calc(50% + var(--direction) * 4.2cqw); visibility: visible; opacity: 1; }
-  33.0201%, to { left: calc(50% + var(--direction) * 4.2cqw); visibility: hidden; opacity: 0; }
-}
-@keyframes bubu-preview-hop {
-  /* Keep horizontal speed independent of the acceleration on each arc. */
-  0%, 11.2752%, 21.0738% {
-    transform: translateY(2.55cqw) scale(1.19, .81);
-    animation-timing-function: cubic-bezier(.333, .667, .667, 1);
-  }
-  5.6376% {
-    transform: translateY(-2.55cqw) scale(.96, 1.04);
-    animation-timing-function: cubic-bezier(.333, 0, .667, .333);
-  }
-  16.1745% {
-    transform: translateY(-1.9cqw) scale(.96, 1.04);
-    animation-timing-function: cubic-bezier(.333, 0, .667, .333);
-  }
-  23.9597% {
-    transform: translateY(-1.05cqw);
-    animation-timing-function: cubic-bezier(.333, 0, .667, .333);
-  }
-  26.8456% { transform: scale(1.12, .88); }
-  33.0201%, to { transform: scale(.25, 1); }
-}
-@keyframes bubu-preview-arrive {
-  0%, 26.8456% { transform: translate(-50%, -50%) translateX(21.555556cqw) scaleX(.16786); width: 12.444444%; opacity: 0; }
-  33.5570%, 42.9530% { transform: translate(-50%, -50%) translateX(21.555556cqw) scaleX(1); width: 12.444444%; opacity: 1; }
-  46.9799%, 51.0067% { transform: translate(-50%, -50%); width: 6.962963%; }
-  52.5101% { transform: translate(-50%, -50%) scale(1.06, .94); animation-timing-function: ease-out; }
-  55.1409% { transform: translate(-50%, -50%) translateY(-.666667cqw) scale(.98, 1.02); animation-timing-function: ease-in; }
-  57.7718% { transform: translate(-50%, -50%) scale(1.04, .96); animation-timing-function: ease-out; }
-  60.4027%, 95.3020% { transform: translate(-50%, -50%); opacity: 1; }
-  100% { transform: translate(-50%, -50%); opacity: 0; }
-}
-@keyframes bubu-preview-copy {
-  0%, 60.4027% { transform: translateX(-100%); opacity: 0; }
-  67.7852%, 95.3020% { transform: none; opacity: 1; }
-  100% { transform: none; opacity: 0; }
-}
-@keyframes bubu-preview-phone {
-  0%, 46.9799% { transform: translateY(17.851852cqw); opacity: 0; }
-  57.0470%, 95.3020% { transform: none; opacity: 1; }
-  100% { transform: none; opacity: 0; }
 }
 
 .daymate-feature-story {

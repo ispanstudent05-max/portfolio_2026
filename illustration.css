@@ -320,7 +320,7 @@
   .pets-finale span::after {
     content: "";
     pointer-events: none;
-    mask: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字1-1.png") center / 100% 100% no-repeat;
+    mask: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字1-1.webp") center / 100% 100% no-repeat;
     background: linear-gradient(105deg, transparent 18%, #ffcf63 42%, #fff 50%, #ffdf88 58%, transparent 82%) no-repeat;
     background-size: 24cqw 100%;
     opacity: 0;
@@ -477,10 +477,10 @@
     animation: pets-spread var(--pattern-time) var(--opening-time) cubic-bezier(.65, 0, .25, 1) both;
   }
   .pets-white {
-    --lettering: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字3-1.png");
+    --lettering: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字3-1.webp");
   }
   .pets-black {
-    --lettering: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字3-2.png");
+    --lettering: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字3-2.webp");
     background: white;
     animation-name: pets-stripe;
   }
@@ -564,7 +564,7 @@
     position: absolute;
     left: var(--shine-origin);
     aspect-ratio: 4365 / 846;
-    background: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字1-1.png") center / contain no-repeat;
+    background: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字1-1.webp") center / contain no-repeat;
   }
   .pets-finale span::after {
     position: absolute;
@@ -606,7 +606,7 @@
     content: "";
     position: absolute;
     aspect-ratio: 4365 / 846;
-    background: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字2-1.png") center / contain no-repeat;
+    background: url("./imgs2/3-平面設計/其他設計/1-插畫/2-招財貓/字2-1.webp") center / contain no-repeat;
   }
   .pets-blessing::before {
     left: 0;

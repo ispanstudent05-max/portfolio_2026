@@ -363,7 +363,7 @@ body.is-category-view { overflow: auto; }
     left: var(--x);
     width: calc(var(--size) * 1.3);
     aspect-ratio: 323 / 305;
-    background: url("./imgs2/3-平面設計/其他設計/1-插畫/3-春聯/蛇年-錢幣.png") center / contain no-repeat;
+    background: url("./imgs2/3-平面設計/其他設計/1-插畫/3-春聯/蛇年-錢幣.webp") center / contain no-repeat;
     animation: portfolio-snake-fall 6s linear var(--delay) infinite;
   }
   @keyframes portfolio-snake-fall {
@@ -635,8 +635,13 @@ body.is-category-view { overflow: auto; }
   .portfolio-category { width: calc(100% - 60px); }
   .category-page { --category-bar: 64px; }
   .portfolio-nav {
+    /* Align visible artwork with the project navigation, keeping 44px hit areas. */
+    --nav-inset: calc(var(--outer) + var(--inset));
     width: 100%;
-    padding-inline: 8px;
+    padding-inline: calc(var(--nav-inset) - 4px) calc(var(--nav-inset) - 11px);
+  }
+  @media (max-width: 680px), (pointer: coarse) {
+    .portfolio-nav { padding-inline-start: calc(max(37px, var(--nav-inset)) - 4px); }
   }
   .category-toggle {
     display: grid;

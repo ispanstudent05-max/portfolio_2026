@@ -144,7 +144,7 @@
 .mini-quality-track span {
   flex: 0 0 50%;
   /* Crop the baked-in frame edges before repeating the photo strip. */
-  background: url('./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/網頁-1.png')
+  background: url('./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/網頁-1.webp')
     -13.91cqw calc(-1.03 * (12474 / 5760 * 100cqw * .4086 + var(--capture-edge-trim) * 100cqw / 1350))
     / 103cqw auto no-repeat;
 }
@@ -289,7 +289,7 @@
   position: absolute;
   inset: 5.6% 0 auto;
   height: 9.5%;
-  background: #222 url('./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/手機-1.jpg') center top / 100% auto no-repeat;
+  background: #222 url('./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/手機-1.webp') center top / 100% auto no-repeat;
 }
 .mini-phone-scroll {
   position: absolute;

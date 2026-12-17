@@ -1,0 +1,291 @@
+.related-pair {
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--graphic-gallery-gap);
+}
+.mini-credits + .related-projects { margin-top: var(--section-end-gap); }
+@media (max-width: 760px) {
+  .related-pair {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 540px;
+    margin-inline: auto;
+  }
+}
+.related-card {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 628 / 390;
+  background: #fffcf4;
+}
+/* Centre the final logo and copy between the card edge and the phone. */
+:is(.bubu-preview, .daymate-preview) {
+  --phone-left: 47%;
+  --brand-center: calc(var(--phone-left) / 2);
+}
+.daymate-preview-logo {
+  position: absolute;
+  left: calc(var(--brand-center) - 4.775%);
+  top: 29.74%;
+  width: 9.55%;
+  aspect-ratio: 1;
+}
+.daymate-preview-logo img { position: absolute; height: auto; }
+.daymate-preview-base { inset: 0; width: 100%; }
+.daymate-preview-mark { left: 18.9084%; top: 19.8607%; width: 49.1362%; }
+.daymate-preview-bell { left: 50%; top: 41.6667%; width: 32.3589%; transform-origin: 50% 10%; }
+.daymate-preview-copy {
+  position: absolute;
+  left: calc(var(--brand-center) - 20%);
+  top: 48.46%;
+  width: 40%;
+  overflow: hidden;
+  text-align: center;
+  color: #2a4133;
+  letter-spacing: .03em;
+}
+.daymate-preview-copy span { display: block; }
+.daymate-preview-title {
+  font-size: clamp(14px, 3.82cqw, 28px);
+  line-height: 1.5;
+  font-weight: 700;
+}
+.daymate-preview-tagline {
+  margin-top: .8cqw;
+  font-size: clamp(12px, 2.55cqw, 18px);
+  line-height: 1.5;
+  font-weight: 500;
+  color: #344c3d;
+}
+.daymate-preview-phone {
+  position: absolute;
+  left: var(--phone-left);
+  top: 13.85%;
+  width: 44%;
+  height: auto;
+}
+.related-cover { display: block; width: 100%; height: 100%; object-fit: contain; }
+.related-pair:focus-visible .yf-related-caption { opacity: 1; }
+@media (hover: hover) {
+  .related-pair:hover .yf-related-caption { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .daymate-preview-logo { animation: daymate-logo 5s infinite; }
+  .daymate-preview-bell { animation: daymate-bell 5s infinite; }
+  .daymate-preview-copy span { animation: daymate-copy 5s infinite; }
+  .daymate-preview .daymate-preview-phone { animation: daymate-phone 5s infinite; }
+}
+@keyframes daymate-logo {
+  0% { opacity: 0; }
+  4%, 93% { opacity: 1; }
+  0%, 20% { left: 37%; top: 29%; width: 26%; }
+  27% { left: 45.225%; top: 42.31%; width: 9.55%; }
+  36%, 100% { left: calc(var(--brand-center) - 4.775%); top: 29.74%; width: 9.55%; }
+  100% { opacity: 0; }
+}
+@keyframes daymate-bell {
+  0%, 4%, 20%, 100% { transform: none; }
+  7.4% { transform: rotate(18deg); }
+  11.8% { transform: rotate(-20deg); }
+  16% { transform: rotate(12deg); }
+}
+@keyframes daymate-copy {
+  0%, 35% { transform: translateX(-100%); opacity: 0; }
+  46%, 93% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+@keyframes daymate-phone {
+  0%, 34% { transform: translateY(calc(55cqw + 4px)); opacity: 0; }
+  49%, 100% { transform: none; }
+  38%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.bubu-preview {
+  --bubu-preview-duration: 6.45s;
+  background: #eef5ec;
+}
+.bubu-preview-logo {
+  position: absolute;
+  left: var(--brand-center);
+  top: 37.44%;
+  width: 12.84%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  transform-origin: center bottom;
+}
+.bubu-preview-ball {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #4f915c;
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% -50%;
+  transform-origin: center;
+}
+.bubu-preview-ball-left {
+  --direction: -1;
+}
+.bubu-preview-ball-right {
+  --direction: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bubu-preview-ball {
+    display: block;
+    animation:
+      bubu-preview-travel var(--bubu-preview-duration) linear infinite,
+      bubu-preview-hop var(--bubu-preview-duration) linear infinite;
+  }
+  .bubu-preview-logo { animation: bubu-preview-arrive var(--bubu-preview-duration) ease-in-out infinite; }
+  .bubu-preview .daymate-preview-copy span { animation: bubu-preview-copy var(--bubu-preview-duration) infinite; }
+  .bubu-preview .daymate-preview-phone { animation: bubu-preview-phone var(--bubu-preview-duration) infinite; }
+}
+/* 1.00s to centre, 1.50s to full logo. */
+@keyframes bubu-preview-travel {
+  from {
+    left: calc(50% + var(--direction) * 57cqw);
+    visibility: hidden;
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  0.5776% { left: calc(50% + var(--direction) * 55.0331cqw); visibility: visible; opacity: 1; }
+  15.5039% { left: calc(50% + var(--direction) * 7.5cqw); visibility: visible; opacity: 1; }
+  22.6357%, to { left: calc(50% + var(--direction) * 7.5cqw); visibility: hidden; opacity: 0; }
+}
+@keyframes bubu-preview-hop {
+  /* Keep horizontal speed independent of the acceleration on each arc. */
+  0%, 6.5116%, 12.1705% {
+    transform: translateY(2.55cqw) scale(1.19, .81);
+    animation-timing-function: cubic-bezier(.333, .667, .667, 1);
+  }
+  3.2558% {
+    transform: translateY(-2.55cqw) scale(.96, 1.04);
+    animation-timing-function: cubic-bezier(.333, 0, .667, .333);
+  }
+  9.3411% {
+    transform: translateY(-1.9cqw) scale(.96, 1.04);
+    animation-timing-function: cubic-bezier(.333, 0, .667, .333);
+  }
+  13.8372% {
+    transform: translateY(-1.05cqw);
+    animation-timing-function: cubic-bezier(.333, 0, .667, .333);
+  }
+  15.5039% { transform: scale(1.12, .88); }
+  22.6357%, to { transform: scale(.25, 1); }
+}
+@keyframes bubu-preview-arrive {
+  0%, 15.5039% { transform: translate(-50%, -50%) translate(26.5cqw, 7.8cqw) scaleX(.16786); width: 24%; opacity: 0; }
+  23.2558%, 34.1085% { transform: translate(-50%, -50%) translate(26.5cqw, 7.8cqw) scaleX(1); width: 24%; opacity: 1; }
+  38.7597%, 43.4109% { transform: translate(-50%, -50%); width: 12.84%; }
+  45.1473% { transform: translate(-50%, -50%) scale(1.06, .94); animation-timing-function: ease-out; }
+  48.186% { transform: translate(-50%, -50%) translateY(-.666667cqw) scale(.98, 1.02); animation-timing-function: ease-in; }
+  51.2248% { transform: translate(-50%, -50%) scale(1.04, .96); animation-timing-function: ease-out; }
+  54.2636%, 94.5736% { transform: translate(-50%, -50%); opacity: 1; }
+  100% { transform: translate(-50%, -50%); opacity: 0; }
+}
+@keyframes bubu-preview-copy {
+  0%, 54.2636% { transform: translateX(-100%); opacity: 0; }
+  62.7907%, 94.5736% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+@keyframes bubu-preview-phone {
+  0%, 38.7597% { transform: translateY(55cqw); opacity: 0; }
+  50.3876%, 94.5736% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+
+/* Saint MINI · 628 × 390, 8.3 seconds. The supplied cover is the fallback. */
+.saint-scene {
+  display: none;
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  background: #111 url("./imgs2/2-介面設計/1-聖多MINI/0-主視覺/素材/開場背景-平板.svg") center / 121.5% 126.41% no-repeat;
+  font-family: var(--zev-heading-font);
+  text-align: center;
+  letter-spacing: .03em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .saint-scene.is-playing { display: block; }
+}
+.saint-scene img { display: block; width: 100%; height: auto; }
+.saint-device {
+  position: absolute;
+  left: 13.3758%;
+  top: 22.5641%;
+  width: 73.0892%;
+}
+.saint-viewport {
+  position: absolute;
+  inset: 4.53% 3.49% 4.53% 3.14%;
+  overflow: hidden;
+  border-radius: 1.7% / 2.2%;
+  /* Expose the tablet's own fixed navigation underneath the moving page. */
+  clip-path: inset(0 0 0 13.26%);
+  container-type: size;
+}
+.saint-identity, .saint-description {
+  position: absolute;
+  left: 0;
+  width: 42.6752%;
+  white-space: nowrap;
+}
+.saint-identity { top: 28.97%; transform-origin: 50% 50%; }
+.saint-identity img { width: 10.51cqw; margin-inline: auto; }
+.saint-identity strong {
+  display: block;
+  margin-top: 2.23cqw;
+  font-size: 3.82cqw;
+  line-height: 1.35;
+}
+.saint-description {
+  top: 58.72%;
+  overflow: hidden;
+  font-size: 2.55cqw;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.saint-description span { display: block; }
+.saint-scene.is-playing :is(.saint-device, .saint-viewport img, .saint-identity, .saint-description span) {
+  animation-duration: 8.3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.saint-device { animation-name: saint-device-entry; }
+.saint-viewport img { animation-name: saint-page-scroll; }
+.saint-identity { animation-name: saint-brand-entry; }
+.saint-description span { animation-name: saint-copy-entry; }
+/* Scroll for 2s, then reset behind the logo while the tablet is invisible. */
+@keyframes saint-page-scroll {
+  0%, 32%, 100% { transform: translateY(0); }
+  24.0964%, 30.1205% { transform: translateY(calc(100cqh - 100%)); }
+}
+@keyframes saint-device-entry {
+  0%, 24.0964% { opacity: 1; transform: none; }
+  30.1205% { opacity: 0; transform: none; }
+  32%, 48.1928% { opacity: 0; transform: translate(36.82%, 86%); }
+  57.8313%, 93.9759% { opacity: 1; transform: translate(36.82%, -9.63%); }
+  99% { opacity: 0; transform: translate(36.82%, -9.63%); }
+  99.1% { opacity: 0; transform: none; }
+  100% { opacity: 1; transform: none; }
+}
+/* Fade in 2.5–3s, hold 0.5s, then settle at x=134px. */
+@keyframes saint-brand-entry {
+  0%, 30.1205% { opacity: 0; transform: translate(67.16%, 23.0%) scale(1.42); }
+  36.1446%, 42.1687% { opacity: 1; transform: translate(67.16%, 23.0%) scale(1.42); }
+  49.3976%, 93.9759% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes saint-copy-entry {
+  0%, 48.1928% { opacity: 0; transform: translateX(-100%); }
+  55.4217%, 93.9759% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
