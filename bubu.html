@@ -9,16 +9,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="補補 Bubu — 居家消耗品補貨管理工具，產品設計展示。">
   <title>補補 Bubu - 03 design Portfolio</title>
-  <link rel="stylesheet" href="./project-page-spec.css?v=448f4786fe">
-  <link rel="stylesheet" href="./bubu.css?v=03e8423b13">
+  <link rel="stylesheet" href="./project-page-spec.css?v=ec4699acb6">
+  <link rel="stylesheet" href="./bubu.css?v=b7c0c41384">
   <script src="./project-video-dialog.js?v=a53b49a9e0" defer></script>
-  <script src="./bubu.js?v=a1cb2b9348" defer></script>
+  <script src="./bubu.js?v=9edd12cbc0" defer></script>
   <link rel="stylesheet" href="./related-projects.css?v=d64f8430f8">
   <script src="./related-projects.js?v=aacd460de9" defer></script>
   <script src="./scroll-reveal.js?v=058cd99513" defer></script>
   <script src="./project-navigation.js?v=b5d75765e5" defer></script>
   <script src="./bubu-footer.js" defer></script>
-  <script src="./reminder-gallery.js?v=b2f38f4027" defer></script>
   <script src="./composition-demo.js?v=b87ff86702" defer></script>
 </head>
 <body>
@@ -32,11 +31,11 @@
   </header>
   <main id="main" class="wrap">
     <section class="intro" aria-labelledby="title">
+      <div class="identity">
+        <button type="button" class="bubu-logo-area" aria-label="播放補補 Logo 彈跳動畫"><img class="bubu-logo" src="./imgs2/1-專案設計/1-補補/logo.svg" alt="" width="74" height="55"></button>
+        <h1 id="title">補補 Bubu</h1>
+      </div>
       <div class="intro-copy">
-        <div class="identity">
-          <button type="button" class="bubu-logo-area" aria-label="播放補補 Logo 彈跳動畫"><img class="bubu-logo" src="./imgs2/1-專案設計/1-補補/logo.svg" alt="" width="74" height="55"></button>
-          <h1 id="title">補補 Bubu</h1>
-        </div>
         <p>生活中經常遇到用品快用完，卻無法立即購買的情況。無論是想著下次再買，或請家人順路幫忙，補貨需求都可能在忙碌中被遺忘，也可能因為不清楚誰負責採買，而產生重複購買。</p>
         <p>「補補 Bubu」是一款以居家消耗品為核心的補貨管理工具，透過購買清單、補貨時間參考與共享認領機制，讓待買需求能被保留，也讓日常採買與多人分工更加清楚。</p>
         <div class="intro-meta"><dl><div><dt>類型</dt><dd>UI/UX 專案設計</dd></div><div><dt>形式</dt><dd>兩人製作</dd></div><div><dt>年份</dt><dd>2026</dd></div><div><dt>連結</dt><dd><a href="https://home-restock-app.vercel.app/inventory" target="_blank" rel="noopener noreferrer">https://home-restock-app.vercel.app/inventory</a></dd></div></dl><a class="case-link" href="./bubu-case-study.html"><span>專案研究</span><i class="case-link-arrow" aria-hidden="true"></i></a></div>
@@ -168,9 +167,6 @@
       <div class="composition-copy"><h2 id="reminder-title">延後提醒</h2><p>無法立即處理待買需求時，可自行設定提醒日期與時間，讓尚未完成的採買事項在適當時機再次被注意。</p></div>
       <div class="floating-art" role="group" aria-label="延後提醒介面與操作視窗">
         <img class="composition-phone" src="./imgs2/1-專案設計/1-補補/1-手機框版/6-1延後提醒-手機框版.webp" alt="延後提醒：選擇日期與時間的手機介面" width="828" height="1683" loading="lazy">
-        <button class="reminder-gallery-open" type="button" aria-haspopup="dialog" aria-controls="reminder-gallery">
-          <span class="sr-only">查看延後提醒操作圖片</span>
-        </button>
         <div class="floating-window composition-callout reminder-calendar reminder-preview" role="img" aria-label="月曆中選擇 2026 年 11 月 14 日" tabindex="0" aria-describedby="reminder-tip-calendar">
           <div class="calendar-panel" aria-hidden="true">
             <div class="calendar-heading"><span>‹</span><strong>2026年11月</strong><span>›</span></div>
@@ -204,14 +200,29 @@
         </div>
         <div class="floating-window composition-callout reminder-item" tabindex="0" aria-describedby="reminder-tip-item"><span class="reminder-item-art"><img src="./imgs2/1-專案設計/1-補補/3-延後提醒/延後提醒-5-2-卡片.webp" alt="用品卡片顯示延後提醒日期與時間" loading="lazy"></span><span class="demo-reminder-pending" aria-hidden="true" hidden>◷ &nbsp; 延後提醒</span><span class="composition-tooltip" id="reminder-tip-item" role="tooltip">查看用品的延後提醒時間</span></div>
       </div>
+      <div class="composition-details">
+        <article>
+          <h3>選擇日期</h3>
+          <p>先在月曆上選擇方便補貨的日子。</p>
+          <img src="./imgs2/1-專案設計/1-補補/3-延後提醒/延後提醒-1-月曆.webp" alt="選擇延後提醒日期" width="414" height="432" style="--detail-width: 207px" loading="lazy">
+        </article>
+        <article>
+          <h3>設定時間</h3>
+          <p>選好時、分，讓提醒配合當天的行程。</p>
+          <img src="./imgs2/1-專案設計/1-補補/3-延後提醒/延後提醒-2-時間.webp" alt="設定提醒時間" width="414" height="270" style="--detail-width: 207px" loading="lazy">
+        </article>
+        <article>
+          <h3>查看提醒</h3>
+          <p>用品卡片會顯示提醒時間，時間一到就會收到通知。</p>
+          <img src="./imgs2/1-專案設計/1-補補/3-延後提醒/延後提醒-5-2-卡片.webp" alt="查看用品的延後提醒時間" width="976" height="808" style="--detail-width: 330px" loading="lazy">
+          <img src="./imgs2/1-專案設計/1-補補/3-延後提醒/延後提醒-4-提醒通知.webp" alt="系統提醒通知" width="732" height="150" style="--detail-width: 366px" loading="lazy">
+        </article>
+      </div>
     </section>
     <section data-scroll-reveal class="feature-composition space-composition wide-section" aria-labelledby="space-title">
       <div class="composition-copy"><h2 id="space-title">空間管理</h2><p>依不同生活情境建立個人或共享空間，透過邀請或加入空間，與其他成員共同管理日常用品及採買需求。</p></div>
       <div class="floating-art" role="group" aria-label="空間管理介面與操作視窗">
         <img class="composition-phone" src="./imgs2/1-專案設計/1-補補/1-手機框版/9-家庭空間-手機框版.webp" alt="補補空間管理設定手機介面" width="409" height="843" loading="lazy">
-        <button class="reminder-gallery-open" type="button" aria-haspopup="dialog" aria-controls="space-gallery">
-          <span class="sr-only">查看空間管理操作圖片</span>
-        </button>
         <div class="floating-window composition-callout space-join" tabindex="0" aria-describedby="space-tip-join"><img src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-1-2-邀請碼加入.webp" alt="輸入 FAM-8K2P 加入家庭空間" width="696" height="212" loading="lazy"><span class="demo-space-code" aria-hidden="true"></span><span class="composition-tooltip" id="space-tip-join" role="tooltip">輸入邀請碼加入空間</span></div>
         <div class="floating-window composition-callout toast space-toast" tabindex="0" aria-describedby="space-tip-toast"><img src="./imgs2/1-專案設計/1-補補/6-other/bubu-toast-check.svg" alt="" width="22" height="22"><span>已加入家庭空間</span><span class="composition-tooltip" id="space-tip-toast" role="tooltip">確認已加入共享空間</span></div>
         <div class="floating-window composition-callout space-avatar" tabindex="0" aria-describedby="space-tip-avatar"><img src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-3-查看頭貼.webp" alt="查看個人頭貼" width="153" height="176" loading="lazy"><span class="composition-tooltip" id="space-tip-avatar" role="tooltip">查看成員的個人頭貼</span></div>
@@ -233,6 +244,24 @@
           </div>
           <span class="composition-tooltip" id="space-tip-invite" role="tooltip">複製邀請碼或網址邀請成員</span>
         </div>
+      </div>
+      <div class="composition-details">
+        <article>
+          <h3>加入共享空間</h3>
+          <p>輸入成員分享的邀請碼，加入同一個空間。</p>
+          <img src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-1-2-邀請碼加入.webp" alt="輸入 FAM-8K2P 加入家庭空間" width="696" height="212" style="--detail-width: 348px" loading="lazy">
+        </article>
+        <article>
+          <h3>查看空間與成員</h3>
+          <p>查看自己加入的空間，透過頭貼辨識成員。</p>
+          <img src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-4-擁有空間.webp" alt="查看個人與共享空間" width="490" height="400" style="--detail-width: 245px" loading="lazy">
+          <img src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-3-查看頭貼.webp" alt="查看成員的個人頭貼" width="306" height="352" style="--detail-width: 153px" loading="lazy">
+        </article>
+        <article>
+          <h3>邀請新成員</h3>
+          <p>複製邀請碼或網址，分享給想一起管理用品的人。</p>
+          <img class="space-invite-preview" src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-5-邀請成員.webp" alt="複製邀請碼或網址邀請成員" width="560" height="276" style="--detail-width: 280px" loading="lazy">
+        </article>
       </div>
     </section>
     <section class="desktop-design" aria-labelledby="desktop-title">
@@ -267,48 +296,6 @@
     </header>
     <video aria-label="補補桌面版操作示範" width="1212" height="581" muted loop playsinline></video>
     <h2 id="desktop-video-title">響應式網頁設計</h2>
-  </dialog>
-  <dialog class="reminder-gallery" id="reminder-gallery" aria-labelledby="reminder-gallery-title">
-    <div class="reminder-gallery-inner">
-      <header class="reminder-gallery-header" tabindex="-1" autofocus>
-        <form method="dialog">
-          <button type="submit" aria-label="關閉圖片視窗"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        </form>
-      </header>
-      <div class="reminder-gallery-stage">
-        <img data-gallery-slide src="./imgs2/1-專案設計/1-補補/1-手機框版/6-1延後提醒-手機框版.webp" alt="延後提醒操作畫面" width="828" height="1683" loading="lazy">
-        <img data-gallery-slide src="./imgs2/1-專案設計/1-補補/3-延後提醒/延後提醒-1-月曆.webp" alt="選擇延後提醒日期" loading="lazy" hidden>
-        <img data-gallery-slide src="./imgs2/1-專案設計/1-補補/3-延後提醒/延後提醒-2-時間.webp" alt="設定提醒時間" loading="lazy" hidden>
-        <img data-gallery-slide src="./imgs2/1-專案設計/1-補補/3-延後提醒/延後提醒-5-2-卡片.webp" alt="查看用品的延後提醒時間" loading="lazy" hidden>
-        <img data-gallery-slide src="./imgs2/1-專案設計/1-補補/3-延後提醒/延後提醒-4-提醒通知.webp" alt="系統提醒通知" loading="lazy" hidden>
-      </div>
-      <div class="reminder-gallery-controls">
-        <button type="button" data-gallery-step="-1" aria-label="上一張"><i class="fa-solid fa-caret-left" aria-hidden="true"></i></button>
-        <h2 id="reminder-gallery-title" aria-live="polite" aria-atomic="true">延後提醒操作畫面</h2>
-        <button type="button" data-gallery-step="1" aria-label="下一張"><i class="fa-solid fa-caret-right" aria-hidden="true"></i></button>
-      </div>
-    </div>
-  </dialog>
-  <dialog class="reminder-gallery" id="space-gallery" aria-labelledby="space-gallery-title">
-    <div class="reminder-gallery-inner">
-      <header class="reminder-gallery-header" tabindex="-1" autofocus>
-        <form method="dialog">
-          <button type="submit" aria-label="關閉圖片視窗"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        </form>
-      </header>
-      <div class="reminder-gallery-stage">
-        <img data-gallery-slide src="./imgs2/1-專案設計/1-補補/1-手機框版/9-家庭空間-手機框版.webp" alt="空間管理操作畫面" width="409" height="843" loading="lazy">
-        <img data-gallery-slide data-gallery-title="輸入邀請碼加入空間" src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-1-2-邀請碼加入.webp" alt="輸入 FAM-8K2P 加入家庭空間" width="696" height="212" loading="lazy" hidden>
-        <img data-gallery-slide src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-3-查看頭貼.webp" alt="查看成員的個人頭貼" loading="lazy" hidden>
-        <img data-gallery-slide src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-4-擁有空間.webp" alt="查看個人與共享空間" loading="lazy" hidden>
-        <img class="space-gallery-invite" data-gallery-slide src="./imgs2/1-專案設計/1-補補/4-空間管理/空間管理-5-邀請成員.webp" alt="複製邀請碼或網址邀請成員" loading="lazy" hidden>
-      </div>
-      <div class="reminder-gallery-controls">
-        <button type="button" data-gallery-step="-1" aria-label="上一張"><i class="fa-solid fa-caret-left" aria-hidden="true"></i></button>
-        <h2 id="space-gallery-title" aria-live="polite" aria-atomic="true">空間管理操作畫面</h2>
-        <button type="button" data-gallery-step="1" aria-label="下一張"><i class="fa-solid fa-caret-right" aria-hidden="true"></i></button>
-      </div>
-    </div>
   </dialog>
   <footer class="page-footer" aria-label="頁尾"></footer>
 </body>

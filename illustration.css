@@ -35,6 +35,8 @@
 }
 
 @media (max-width: 680px) {
+  .cb300r-detail { aspect-ratio: 3 / 2; }
+
   .illustration-project .yf-intro {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -726,6 +728,24 @@
     animation-name: spring-dog-pass;
   }
   .spring-portrait .lucky-dog { --entry-left: 124%; }
+}
+
+/* 內圖保留原本的動畫觸發狀態，手機版讓整個色塊一起滑入。 */
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+  @supports selector(:has(> figure)) {
+    .spring-frame > .yf-stage[data-scroll-reveal].is-scroll-reveal-ready {
+      opacity: 1;
+      translate: none;
+      animation: none;
+    }
+    .spring-frame:has(> .is-scroll-reveal-ready:not(.is-scroll-revealing)):not(:focus-within) {
+      opacity: 0;
+      translate: 0 var(--reveal-distance);
+    }
+    .spring-frame:has(> .is-scroll-revealing):not(:focus-within) {
+      animation: project-section-enter var(--reveal-duration) var(--reveal-easing);
+    }
+  }
 }
 
 @keyframes spring-dog-pass {

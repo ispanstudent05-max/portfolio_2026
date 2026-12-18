@@ -46,7 +46,7 @@
     function update() {
       clearInterval(timer);
       if (visible && !document.hidden && !reducedMotion.matches && !pause) {
-        timer = setInterval(() => show((current + 1) % steps.length), 1500);
+        timer = setInterval(() => show((current + 1) % steps.length), 3000);
       }
     }
 

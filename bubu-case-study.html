@@ -9,9 +9,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="補補 Bubu 補貨管理工具的專案研究。">
   <title>補補 Bubu 專案研究 - 03 design Portfolio</title>
-  <link rel="stylesheet" href="./project-page-spec.css?v=448f4786fe">
-  <link rel="stylesheet" href="./bubu.css?v=03e8423b13">
-  <link rel="stylesheet" href="./bubu-case-study.css?v=51d2524d11">
+  <link rel="stylesheet" href="./project-page-spec.css?v=ec4699acb6">
+  <link rel="stylesheet" href="./bubu.css?v=b7c0c41384">
+  <link rel="stylesheet" href="./bubu-case-study.css?v=dbfd031a2f">
   <link rel="stylesheet" href="./related-projects.css?v=d64f8430f8">
   <script src="./related-projects.js?v=aacd460de9" defer></script>
   <script src="./scroll-reveal.js?v=058cd99513" defer></script>
@@ -80,9 +80,9 @@
         </div>
       </div>
       <div class="study-cards study-findings">
-        <article class="study-finding"><strong class="study-stat">7<span class="study-stat-last-digit">4</span><small>%</small></strong><div><small>問卷調查（47 份）</small><h3>太晚發現</h3><p>在用品用完或快用完時，才發現需要補充。</p></div></article>
-        <article class="study-finding"><strong class="study-stat">6<span class="study-stat-last-digit">8</span><small>%</small></strong><div><small>問卷調查（47 份）</small><h3>容易遺忘</h3><p>知道需要購買用品，後來卻忘記。</p></div></article>
-        <article class="study-finding"><strong class="study-stat study-stat-interview">2<span class="study-stat-separator">/</span><span class="study-stat-last-digit">6</span><small>位</small></strong><div><small>深度訪談（6 位）</small><h3>交接不清</h3><p>請他人代買後，不確定是否已完成購買。</p></div></article>
+        <article class="study-finding"><strong class="study-stat">7<span class="study-stat-last-digit">4</span><small>%</small></strong><div><h3>太晚發現</h3><p>在用品用完或快用完時，才發現需要補充。</p></div></article>
+        <article class="study-finding"><strong class="study-stat">6<span class="study-stat-last-digit">8</span><small>%</small></strong><div><h3>容易遺忘</h3><p>知道需要購買用品，後來卻忘記。</p></div></article>
+        <article class="study-finding"><strong class="study-stat study-stat-interview">2<span class="study-stat-separator">/</span><span class="study-stat-last-digit">6</span><small>位</small></strong><div><h3>交接不清</h3><p>請他人代買後，不確定是否已完成購買。</p></div></article>
       </div>
     </section>
     <section class="study-section study-pains" aria-labelledby="pains-title">
@@ -109,6 +109,47 @@
             <img src="./imgs2/1-專案設計/1-補補/7-痛點與解法/痛點與解法-3-2.webp" alt="共享清單的認領狀態" loading="lazy">
           </div>
         </article>
+      </div>
+    </section>
+    <section class="study-section study-decision" aria-labelledby="decision-title">
+      <div class="decision-row">
+        <div>
+          <h2 id="decision-title">設計決策<br>為什麼保留雙狀態標籤？</h2>
+          <p>在「我的用品」頁面中，我與組員對標籤呈現有不同的考量。</p>
+          <div class="decision-labels">
+            <span>該補貨了</span>
+            <span class="decision-listed"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>購買清單中</span>
+          </div>
+        </div>
+        <div class="decision-examples">
+          <div class="decision-item" data-scroll-reveal>
+            <span class="decision-food"><img src="./imgs2/1-專案設計/1-補補/狗狗糧食.svg?v=67085dafc1" alt=""></span>
+            <span class="decision-name">狗狗糧食<small>寵物用品</small></span>
+            <span class="decision-reminder">該補貨了</span>
+          </div>
+          <div class="decision-item" data-scroll-reveal>
+            <span class="decision-food"><img src="./imgs2/1-專案設計/1-補補/狗狗糧食.svg?v=67085dafc1" alt=""></span>
+            <span class="decision-name">狗狗糧食<small>寵物用品</small></span>
+            <span class="decision-list-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span class="sr-only">購買清單中</span></span>
+            <span class="decision-reminder">該補貨了</span>
+          </div>
+        </div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-points">
+          <h3>組員的觀點｜簡化資訊</h3>
+          <p>認為只需顯示<strong>「該補貨了」，便能辨識補貨需求</strong>，不必額外呈現購買清單狀態。</p>
+          <h3>我的觀點｜掌握進度</h3>
+          <p>考量多人共享情境，<strong>使用者能直接確認用品是否已加入購買清單，避免遺漏待買事項</strong>。</p>
+          <h3>第三方｜確認資訊需求</h3>
+          <p>為避免只憑個人判斷，我們邀請第三方提供意見。<br>對方認為兩種標籤狀態都具有參考價值，若缺少其中一項，可能<strong>需要反覆進入詳情頁確認</strong>。</p>
+          <h3>最終決策</h3>
+          <p>經過討論，我們決定保留兩種標籤，讓使用者在列表中同時掌握補貨需求與清單狀態。</p>
+        </div>
+        <div class="decision-phone" data-scroll-reveal>
+          <img src="./imgs2/1-專案設計/1-補補/1-手機框版/設計決策-2.webp" width="552" height="1122" loading="lazy" alt="我的用品列表中，狗狗糧食已加入購買清單，衛生紙和衛生棉仍待安排">
+          <button type="button" aria-label="放大查看雙狀態標籤" aria-haspopup="dialog" aria-controls="decision-gallery"></button>
+        </div>
       </div>
     </section>
     <section class="study-section study-iteration" aria-labelledby="iteration-title">
@@ -177,6 +218,21 @@
     </section>
   </main>
   </div>
+  <dialog class="reminder-gallery" id="decision-gallery" aria-labelledby="decision-gallery-title">
+    <div class="reminder-gallery-inner">
+      <header class="reminder-gallery-header" tabindex="-1" autofocus>
+        <form method="dialog">
+          <button type="submit" aria-label="關閉圖片視窗"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </form>
+      </header>
+      <div class="reminder-gallery-stage">
+        <img data-gallery-slide data-gallery-title="我的用品｜雙狀態標籤" src="./imgs2/1-專案設計/1-補補/1-手機框版/設計決策-2.webp" width="552" height="1122" loading="lazy" alt="我的用品列表中，狗狗糧食已加入購買清單，衛生紙和衛生棉仍待安排">
+      </div>
+      <div class="reminder-gallery-controls">
+        <h2 id="decision-gallery-title">我的用品｜雙狀態標籤</h2>
+      </div>
+    </div>
+  </dialog>
   <dialog class="reminder-gallery" id="study-comparison-gallery" data-gallery-all-widths aria-labelledby="study-comparison-gallery-title">
     <div class="reminder-gallery-inner">
       <header class="reminder-gallery-header" tabindex="-1" autofocus>

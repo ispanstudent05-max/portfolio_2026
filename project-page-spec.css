@@ -233,3 +233,43 @@ a:focus-visible > .yf-related-caption {
 @media (prefers-reduced-motion: reduce) {
   .yf-related-caption { transition: none; }
 }
+
+/* 補補與 Daymate 共用的核心功能輪播 */
+.feature-pagination {
+  --dot-size: 10px;
+  --active-dot-width: 28px;
+  --dot-padding: 7px;
+  display: flex;
+  width: max-content;
+  margin: 24px 0 0 calc(-1 * var(--dot-padding));
+}
+.feature-pagination button {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  padding: 0 var(--dot-padding);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+.feature-pagination button::before {
+  content: "";
+  box-sizing: border-box;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border: 1px solid var(--carousel-dot);
+  border-radius: 999px;
+}
+.feature-pagination button[aria-current="step"]::before {
+  width: var(--active-dot-width);
+  background: var(--carousel-dot);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feature-pagination button::before { transition: width 0.3s ease; }
+}
+@media (hover: hover) {
+  .feature-pagination button:not([aria-current]):hover::before {
+    background: var(--light-gray);
+    border-color: var(--light-gray);
+  }
+}

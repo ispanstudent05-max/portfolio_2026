@@ -40,11 +40,31 @@ body.is-category-view { overflow: auto; }
   margin-right: auto;
   padding: 0;
   color: #838383;
-}
-.portfolio-nav .back-link img {
-  display: block;
+  display: grid;
+  place-items: center;
   width: clamp(44px, 5vw, 56px);
+  aspect-ratio: 1;
+}
+.nav-logo {
+  position: relative;
+  width: 79%;
+  filter: brightness(.36073);
+  pointer-events: none;
+}
+.nav-logo-art { display: block; width: 100%; height: auto; }
+.nav-logo-dot {
+  position: absolute;
+  left: 11.6836%;
+  top: 29.635%;
+  width: 12.002%;
   height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-logo-dot { animation: nav-logo-peek 3s ease-in-out infinite; }
+  @keyframes nav-logo-peek {
+    0%, 51.666667%, 100% { transform: translate(0, 0); }
+    58.333333%, 91.666667% { transform: translate(85.603%, 77.820%); }
+  }
 }
 .category-toggle, .category-backdrop { display: none; }
 .category-links { display: flex; gap: 8px; }

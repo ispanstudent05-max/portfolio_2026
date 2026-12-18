@@ -9,17 +9,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Daymate 結合待辦清單、地圖導航與情境提醒的生活管理 App。">
   <title>Daymate - 03 design Portfolio</title>
-  <link rel="stylesheet" href="./project-page-spec.css?v=448f4786fe">
-  <link rel="stylesheet" href="./bubu.css?v=03e8423b13">
-  <link rel="stylesheet" href="./daymate.css?v=1ea60d105c">
+  <link rel="stylesheet" href="./project-page-spec.css?v=ec4699acb6">
+  <link rel="stylesheet" href="./bubu.css?v=b7c0c41384">
+  <link rel="stylesheet" href="./daymate.css?v=d258c575f9">
   <link rel="stylesheet" href="./related-projects.css?v=d64f8430f8">
   <script src="./related-projects.js?v=aacd460de9" defer></script>
   <script src="./scroll-reveal.js?v=058cd99513" defer></script>
   <script src="./daymate-logo.js?v=1b18d068ad" defer></script>
   <script src="./daymate-carousel.js?v=f3e550939f" defer></script>
-  <script src="./daymate-feature.js?v=bc0cbb8352" defer></script>
+  <script src="./daymate-feature.js?v=38c50e4b2e" defer></script>
   <script src="./composition-demo.js?v=b87ff86702" defer></script>
-  <script src="./reminder-gallery.js?v=b2f38f4027" defer></script>
   <script src="./project-navigation.js?v=b5d75765e5" defer></script>
   <script src="./bubu-footer.js" defer></script>
 </head>
@@ -34,14 +33,14 @@
     </header>
     <main id="main" class="wrap">
       <section class="intro" aria-labelledby="title">
+        <div class="identity">
+          <button type="button" class="daymate-project-logo" aria-label="搖動 Daymate 鈴鐺">
+            <img class="daymate-project-logo-mark" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/logo-mark.svg" alt="">
+            <img class="daymate-project-logo-bell" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/bell.svg" alt="">
+          </button>
+          <h1 id="title">Daymate</h1>
+        </div>
         <div class="intro-copy">
-          <div class="identity">
-            <button type="button" class="daymate-project-logo" aria-label="搖動 Daymate 鈴鐺">
-              <img class="daymate-project-logo-mark" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/logo-mark.svg" alt="">
-              <img class="daymate-project-logo-bell" src="./imgs2/1-專案設計/2-Daymate/0-主視覺/preview/bell.svg" alt="">
-            </button>
-            <h1 id="title">Daymate</h1>
-          </div>
           <p>一款結合待辦清單、地圖導航與情境提醒的生活管理 App，主要為日常行程繁忙、需要安排多項待辦與外出任務的使用者設計。</p>
           <p>針對使用者容易忘記待辦事項、難以安排任務順序，以及需要在待辦清單與地圖工具之間反覆切換的困擾，Daymate 整合任務管理、導航與提醒功能，協助使用者從行程規劃到實際執行，讓日常待辦更容易完成。</p>
           <div class="intro-meta">
@@ -181,24 +180,27 @@
         <h2 class="daymate-extras-title" id="extras-title">延伸功能</h2>
         <div class="daymate-extras-layout">
           <img class="daymate-extras-phone" src="./imgs2/1-專案設計/2-Daymate/1-手機框版/1-待辦清單-手機框版.webp" alt="Daymate 今日待辦清單" width="830" height="1686" loading="lazy">
-          <button class="reminder-gallery-open" type="button" aria-haspopup="dialog" aria-controls="daymate-extras-gallery">
-            <span class="sr-only">放大查看 Daymate 其他功能</span>
-          </button>
           <article class="daymate-extra composition-callout daymate-extra-list">
             <h3><i class="fa-regular fa-square-check" aria-hidden="true"></i>提醒清單</h3>
             <p>抵達目的地後，逐項勾選確認</p>
-            <div class="daymate-list-crop"><img src="./imgs2/1-專案設計/2-Daymate/3-次要功能/次要功能-3-提醒清單版.webp" alt="抵達目的地後的購買提醒清單" width="394" height="654" loading="lazy"></div>
+            <div class="daymate-list-crop">
+              <img src="./imgs2/1-專案設計/2-Daymate/3-次要功能/次要功能-3-提醒清單版.webp" alt="抵達目的地後的購買提醒清單" width="394" height="654" loading="lazy">
+            </div>
           </article>
           <div class="daymate-extra-stack">
             <article class="daymate-extra composition-callout">
               <h3><i class="fa-regular fa-bell" aria-hidden="true"></i>情境提醒</h3>
               <p>依時間與路況提醒出發</p>
-              <img src="./imgs2/1-專案設計/2-Daymate/3-次要功能/次要功能-1-提醒通知.webp" alt="Daymate 出發提醒通知" width="722" height="174" loading="lazy">
+              <div class="daymate-extra-image">
+                <img src="./imgs2/1-專案設計/2-Daymate/3-次要功能/次要功能-1-提醒通知.webp" alt="Daymate 出發提醒通知" width="722" height="174" loading="lazy">
+              </div>
             </article>
             <article class="daymate-extra composition-callout">
               <h3><i class="fa-solid fa-table-columns" aria-hidden="true"></i>桌面小工具</h3>
               <p>免開啟 App，快速查看待辦</p>
-              <img src="./imgs2/1-專案設計/2-Daymate/3-次要功能/次要功能-2-桌面小工具.webp" alt="顯示今日待辦的桌面小工具" width="722" height="512" loading="lazy">
+              <div class="daymate-extra-image">
+                <img src="./imgs2/1-專案設計/2-Daymate/3-次要功能/次要功能-2-桌面小工具.webp" alt="顯示今日待辦的桌面小工具" width="722" height="512" loading="lazy">
+              </div>
             </article>
           </div>
         </div>
@@ -212,26 +214,6 @@
       </section>
     </main>
   </div>
-  <dialog class="reminder-gallery" id="daymate-extras-gallery" aria-labelledby="daymate-extras-gallery-title">
-    <div class="reminder-gallery-inner">
-      <header class="reminder-gallery-header" tabindex="-1" autofocus>
-        <form method="dialog">
-          <button type="submit" aria-label="關閉圖片視窗"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        </form>
-      </header>
-      <div class="reminder-gallery-stage">
-        <img data-gallery-slide data-gallery-title="Daymate 今日待辦清單" src="./imgs2/1-專案設計/2-Daymate/1-手機框版/1-待辦清單-手機框版.webp" alt="Daymate 今日待辦清單" width="830" height="1686" loading="lazy">
-        <img data-gallery-slide data-gallery-title="提醒清單" hidden src="./imgs2/1-專案設計/2-Daymate/3-次要功能/次要功能-3-提醒清單版.webp" alt="抵達目的地後的購買提醒清單" width="394" height="654" loading="lazy">
-        <img data-gallery-slide data-gallery-title="情境提醒" hidden src="./imgs2/1-專案設計/2-Daymate/3-次要功能/次要功能-1-提醒通知.webp" alt="Daymate 出發提醒通知" width="722" height="174" loading="lazy">
-        <img data-gallery-slide data-gallery-title="桌面小工具" hidden src="./imgs2/1-專案設計/2-Daymate/3-次要功能/次要功能-2-桌面小工具.webp" alt="顯示今日待辦的桌面小工具" width="722" height="512" loading="lazy">
-      </div>
-      <div class="reminder-gallery-controls">
-        <button type="button" data-gallery-step="-1" aria-label="上一張"><i class="fa-solid fa-caret-left" aria-hidden="true"></i></button>
-        <h2 id="daymate-extras-gallery-title" aria-live="polite" aria-atomic="true">Daymate 今日待辦清單</h2>
-        <button type="button" data-gallery-step="1" aria-label="下一張"><i class="fa-solid fa-caret-right" aria-hidden="true"></i></button>
-      </div>
-    </div>
-  </dialog>
   <footer class="page-footer" aria-label="頁尾"></footer>
 </body>
 </html>

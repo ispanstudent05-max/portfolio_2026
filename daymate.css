@@ -9,7 +9,6 @@
 .daymate-project-logo img { position: absolute; height: auto; }
 .daymate-project-logo-mark { left: 18.9084%; top: 19.8607%; width: 49.1362%; }
 .daymate-project-logo-bell { left: 50%; top: 41.6667%; width: 32.3589%; transform-origin: 50% 10%; }
-.daymate-project .hero-image { margin-bottom: 0; }
 .daymate-project .case-link[aria-disabled="true"] { pointer-events: none; }
 
 .daymate-showcase,
@@ -49,7 +48,7 @@
   overflow: clip;
   background: #ffe699;
   background-image:
-    linear-gradient(rgb(255 230 153 / 20%), rgb(255 230 153 / 20%)),
+    linear-gradient(rgb(250 250 247 / 65%), rgb(250 250 247 / 65%)),
     url('./imgs2/1-專案設計/2-Daymate/3-次要功能/其他功能背景.webp');
   background-position: center;
   background-size: cover;
@@ -104,12 +103,9 @@
   text-align: center;
   border-radius: var(--radius);
   box-shadow: none;
-  transition: scale 220ms ease-out, box-shadow 220ms ease-out;
+  transition: box-shadow 220ms ease-out;
 }
-.daymate-extra[data-demo-hover] {
-  box-shadow: var(--callout-shadow);
-  scale: 1.035;
-}
+.daymate-extra[data-demo-hover] { box-shadow: var(--callout-shadow); }
 .daymate-extra h3 {
   display: flex;
   align-items: center;
@@ -150,10 +146,38 @@
   .daymate-showcase { aspect-ratio: 1; }
   .daymate-extras { padding: 28px 20px; }
   .daymate-extras::before { display: none; }
-  .daymate-extras-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  .daymate-extras-phone { grid-column: 1; width: min(210px, 100%); margin-bottom: 14px; }
-  .daymate-extras-layout > .reminder-gallery-open { width: min(210px, 100%); margin-bottom: 14px; }
-  .daymate-extra-list, .daymate-extra-stack { display: none; }
+  .daymate-extras-phone { display: none; }
+  .daymate-extras-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    reading-flow: grid-rows;
+  }
+  .daymate-extra-stack { display: contents; }
+  .daymate-extra-stack > :first-child { order: -1; }
+  .daymate-extra-stack > :last-child { order: 1; }
+  .daymate-extra {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: start;
+  }
+  .daymate-extra-stack > :last-child::before,
+  .daymate-extra-list::before {
+    content: "";
+    position: absolute;
+    inset: -20px 0 auto;
+    border-top: 1px solid rgb(45 76 71 / 20%);
+  }
+  .daymate-extra h3 {
+    justify-content: start;
+    color: #2d4c47;
+    font-size: 17px;
+    line-height: 25px;
+  }
+  .daymate-extra p { margin: 8px 0 16px; }
+  .daymate-list-crop { background: #2d4c47; }
 }
 
 .daymate-carousel-track {
@@ -253,9 +277,11 @@
   .daymate-carousel-track { --screen-width: min(34%, 134px); }
 }
 
-.daymate-feature-panel .daymate-feature-device {
-  width: 100%;
-  justify-self: center;
+@media (width > 680px) {
+  .daymate-feature-panel .daymate-feature-device {
+    width: 100%;
+    justify-self: center;
+  }
 }
 .daymate-feature-screen {
   position: absolute;
@@ -303,7 +329,7 @@
   font: var(--section-title-weight) var(--section-title-size)/var(--section-title-leading) var(--zev-heading-font);
   letter-spacing: var(--section-title-tracking);
 }
-@media (max-width: 900px) {
+@media (680px < width <= 900px) {
   .daymate-feature-panel .daymate-feature-device { max-width: 210px; }
 }
 @media (max-width: 680px) {
@@ -311,9 +337,6 @@
     justify-content: center;
     gap: clamp(8px, 2.5svh, 22px);
     padding: 12px 20px;
-  }
-  .daymate-feature-panel .daymate-feature-device {
-    width: min(190px, 100%);
   }
   .daymate-feature-step h3 { margin: 6px 0 8px; }
 }

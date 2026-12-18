@@ -37,7 +37,7 @@
         clearInterval(timer);
         timer = null;
       } else if (timer === null) {
-        timer = setInterval(advance, 1500);
+        timer = setInterval(advance, 3000);
       }
     }
 
