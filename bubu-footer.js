@@ -21,7 +21,7 @@
         </address>
         <div class="contact-links">
           <a href="https://www.instagram.com/threee___03" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="./imgs2/${resume}" download="${resume}" aria-label="下載履歷（PDF）">下載履歷</a>
+          <a href="./imgs2/${resume}?v=b6b916afe837" download="${resume}" aria-label="下載履歷（PDF）">下載履歷</a>
         </div>
         <p class="copyright">Copyright &copy; 2026 ${brand}</p>
       </div>
