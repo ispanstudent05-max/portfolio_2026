@@ -57,6 +57,16 @@
 .yf-meta dt { font-size: var(--graphic-meta-label-size); }
 .yf-meta dd { margin: 0; font-size: var(--graphic-meta-value-size); font-weight: var(--meta-value-weight); }
 
+@media (width > 760px) {
+  .yf-meta {
+    place-self: start end;
+    margin-inline-end: 8px;
+    grid-template-columns: 71px max-content;
+    column-gap: 12px;
+    white-space: nowrap;
+  }
+}
+
 .yf-details {
   display: grid;
   gap: var(--graphic-gallery-gap);

@@ -1,6 +1,5 @@
 .collection-work .yf-intro {
   grid-template-columns: minmax(0, 592px) minmax(max-content, 202px);
-  margin-top: 0;
 }
 
 .collection-work .yf-intro h2 {
