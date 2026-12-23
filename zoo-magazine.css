@@ -1,0 +1,37 @@
+.zoo-mockup img {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  left: -3.62963%;
+  top: -28.02276%;
+  width: 107.18519%;
+  height: 154.33855%;
+}
+.zoo-cover img {
+  left: -.37037%;
+  top: -25.7468%;
+  width: 100.66667%;
+  height: 144.95021%;
+}
+.zoo-open-book img {
+  left: 0;
+  top: -29.16074%;
+  width: 100%;
+  height: 143.95448%;
+}
+.zoo-spread {
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  background: var(--ink);
+}
+.zoo-spread img {
+  width: 52.59259%;
+  height: auto;
+  box-shadow: 1.185cqw 1.185cqw .896cqw -.444cqw rgb(0 0 0 / 25%);
+}
+@media (max-width: 680px) {
+  .zoo-mockup, .zoo-spread { aspect-ratio: 3 / 2; }
+  .zoo-mockup img { height: auto; top: 50%; translate: 0 -50%; }
+  .zoo-spread img { width: 82%; }
+}

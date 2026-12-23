@@ -387,9 +387,6 @@ body.is-category-view { overflow: auto; }
     to { transform: translateY(100cqh); }
   }
 }
-.portfolio-art.portfolio-horse {
-  overflow: visible;
-}
 .portfolio-horse-scene {
   position: absolute;
   inset: 0;
@@ -408,16 +405,16 @@ body.is-category-view { overflow: auto; }
   left: 50%;
   top: -5.8%;
   width: 103cqh;
-  height: auto;
+  aspect-ratio: 1;
   transform: translateX(-50%);
 }
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-horse-scene .portfolio-horse-title {
-    animation: portfolio-horse-fade 3s ease-in-out infinite alternate;
+    animation: portfolio-horse-fade 6s ease-in-out infinite;
   }
   @keyframes portfolio-horse-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
   }
 }
 .portfolio-pets-sky { display: none; }
