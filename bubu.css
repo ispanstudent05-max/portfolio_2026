@@ -273,11 +273,19 @@ dd a:is(:hover, :focus-visible) {
   border-right: 1.5px solid currentColor;
   transform: translateX(4.5px) rotate(45deg);
 }
+/* Research links keep the same motion, with outlined lobes when open. */
+.case-link--research :is(span, .case-link-arrow) {
+  background-color: var(--ink);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
 .case-link:focus-visible { --case-link-open: 1; }
 .case-link:focus-visible :is(span, .case-link-arrow) { background-color: var(--ink); color: #fff; }
+.case-link--research:focus-visible :is(span, .case-link-arrow) { background-color: transparent; color: var(--ink); }
 @media (hover: hover) {
   .case-link:hover { --case-link-open: 1; }
   .case-link:hover :is(span, .case-link-arrow) { background-color: var(--ink); color: #fff; }
+  .case-link--research:hover :is(span, .case-link-arrow) { background-color: transparent; color: var(--ink); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .case-link { animation: case-link-idle-arrow 3.4s ease-in-out infinite; }
@@ -488,6 +496,9 @@ h2 { margin: 0 0 16px; font-size: var(--section-title-size); line-height: var(--
   }
   .case-actions-stacked .case-link > span::before { content: none; }
 }
+/* The filled research link uses its own inset borders, without the connecting stroke. */
+.case-link--research::before,
+.case-actions-stacked .case-link--research > span::before { content: none; }
 .related-projects { margin-top: 209px; border-top: 1px solid var(--divider); padding-top: 46px; }
 .desktop-design + .related-projects { margin-top: var(--section-end-gap); }
 .related-projects h2 { margin: 0 0 47px; color: var(--heading); font: var(--related-title); letter-spacing: var(--related-title-tracking); }
